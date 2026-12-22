@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARBER PRO</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-default">
+    <nav class="navbar">
+        <a href="#home" class="brand" id="navBrand" onclick="navigate('home')">BARBER PRO</a>
+        <div class="nav-links" id="navLinks"></div>
+    </nav>
+    <div class="banner" id="siteBanner" style="display:none;"></div>
+
+    <div class="container">
+        <div id="flashBox"></div>
+        <main id="app"></main>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal-backdrop">
+        <div class="modal">
+            <h2>Запись к барберу</h2>
+            <p class="muted" id="modalServiceLabel" style="margin-bottom:14px;"></p>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <input type="hidden" id="modalBarberId">
+                <input type="hidden" id="modalServiceName">
+                <input type="hidden" id="modalServicePrice">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="bookClientName" required>
+                </div>
+                <div class="form-group">
+                    <label>Номер телефона</label>
+                    <input type="tel" id="bookClientPhone" placeholder="+998..." required>
+                </div>
+                <div class="form-group">
+                    <label>Время стрижки (выбрано барбером)</label>
+                    <select id="bookTimeSlot" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий (необязательно)</label>
+                    <textarea id="bookComment" rows="2" placeholder="Например: я могу немного опоздать"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button type="button" class="btn btn-outline" onclick="closeBookingModal()">Отмена</button>
+                    <button type="submit" class="btn" id="bookSubmitBtn">Подтвердить запись</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <span id="footerYear"></span> <span id="footerTitle">BARBER PRO</span> — Онлайн-запись к барберам
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
