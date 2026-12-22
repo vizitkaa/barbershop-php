@@ -6,6 +6,9 @@ if (session_status() === PHP_SESSION_NONE) {
 // Firebase Realtime Database configuration
 define('FIREBASE_DB_URL', 'https://b4rbersh0p-default-rtdb.firebaseio.com');
 
+// Telegram Bot Token
+define('TELEGRAM_BOT_TOKEN', getenv('TELEGRAM_BOT_TOKEN') ?: '8643960122:AAH_dAowr7r9A5aT3Tf_TErdqmvVPoXHas4');
+
 // Available themes for Admin to switch (holidays & styles)
 define('AVAILABLE_THEMES', [
     'default'   => 'Классический (Тёмный + Золото)',

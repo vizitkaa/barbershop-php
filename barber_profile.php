@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/firebase.php';
+require_once __DIR__ . '/telegram.php';
 $user = current_user();
 
 $barberId = $_GET['id'] ?? '';
@@ -43,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'book'
     ];
 
     db()->push('bookings', $booking);
+    notify_barber_booking($barber, $booking);
 
     // Save to recent barbers for registered client
     if ($user && ($user['role'] ?? '') === 'client' && empty($user['anonymous'])) {

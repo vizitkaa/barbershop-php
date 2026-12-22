@@ -15,8 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'last_name'     => trim($_POST['last_name'] ?? ''),
             'age'           => trim($_POST['age'] ?? ''),
             'experience'    => trim($_POST['experience'] ?? ''),
-            'address'       => trim($_POST['address'] ?? ''),
-            'lat'           => (float)($_POST['lat'] ?? 0),
+            'address'          => trim($_POST['address'] ?? ''),
+            'telegram_chat_id' => trim($_POST['telegram_chat_id'] ?? ''),
+            'lat'              => (float)($_POST['lat'] ?? 0),
             'lng'           => (float)($_POST['lng'] ?? 0),
             'on_duty'       => !empty($_POST['on_duty']),
             'is_busy'       => !empty($_POST['is_busy']),
@@ -112,6 +113,10 @@ require_once __DIR__ . '/includes/header.php';
             <div class="form-group">
                 <label>Адрес / ориентир</label>
                 <input type="text" name="address" value="<?= h($barber['address'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label>Telegram Chat ID (для уведомлений о записях, узнать можно в @userinfobot)</label>
+                <input type="text" name="telegram_chat_id" value="<?= h($barber['telegram_chat_id'] ?? '') ?>" placeholder="Например: 123456789">
             </div>
             <div class="grid-2">
                 <div class="form-group">
