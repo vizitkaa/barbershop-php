@@ -115,6 +115,29 @@ const I18N = {
         roleLabel: 'Роль',
         createAccountBtn: 'Создать аккаунт',
         statsTitle: 'Статистика',
+        barberPhoneLabel: 'Номер телефона барбера',
+        callBarberBtn: '📞 Позвонить',
+        todayStatsTitle: 'Заработок и клиенты за сегодня',
+        todayClientsLabel: 'Принято клиентов сегодня',
+        todayEarningsLabel: 'Заработок за сегодня',
+        totalEarningsLabel: 'Общий заработок',
+        myClientsTitle: 'Мои клиенты (база барбера)',
+        addClientBtn: 'Добавить клиента',
+        noClientsYet: 'Вы пока не добавили клиентов.',
+        manualOrderTitle: 'Добавить заказ вручную (без записи)',
+        selectSavedClient: 'Выбрать из моих клиентов (необязательно)',
+        serviceNameLabel: 'Услуга',
+        servicePriceLabel: 'Цена',
+        timeOptionalLabel: 'Время',
+        markCompletedLabel: 'Клиент уже принят и оплатил',
+        addOrderBtn: 'Добавить заказ',
+        markDoneBtn: '✓ Принят',
+        completedBadge: 'Принят',
+        pendingBadge: 'Ожидает',
+        manualBadge: 'Вручную',
+        onlineBadge: 'Онлайн',
+        ownerEarningsTitle: 'Заработок и клиенты барберов',
+        totalTodayAll: 'Итого по всем сегодня',
     },
     uz: {
         loginBtn: 'Kirish',
@@ -222,6 +245,29 @@ const I18N = {
         roleLabel: 'Rol',
         createAccountBtn: 'Akkaunt yaratish',
         statsTitle: 'Statistika',
+        barberPhoneLabel: 'Barber telefon raqami',
+        callBarberBtn: '📞 Qo‘ng‘iroq qilish',
+        todayStatsTitle: 'Bugungi daromad va mijozlar',
+        todayClientsLabel: 'Bugun qabul qilingan mijozlar',
+        todayEarningsLabel: 'Bugungi daromad',
+        totalEarningsLabel: 'Umumiy daromad',
+        myClientsTitle: 'Mening mijozlarim',
+        addClientBtn: 'Mijoz qo‘shish',
+        noClientsYet: 'Hozircha mijozlar qo‘shilmagan.',
+        manualOrderTitle: 'Qo‘lda buyurtma qo‘shish',
+        selectSavedClient: 'Mijozlarimdan tanlash (ixtiyoriy)',
+        serviceNameLabel: 'Xizmat',
+        servicePriceLabel: 'Narxi',
+        timeOptionalLabel: 'Vaqt',
+        markCompletedLabel: 'Mijoz qabul qilindi va to‘ladi',
+        addOrderBtn: 'Buyurtma qo‘shish',
+        markDoneBtn: '✓ Qabul qilindi',
+        completedBadge: 'Qabul qilindi',
+        pendingBadge: 'Kutilmoqda',
+        manualBadge: 'Qo‘lda',
+        onlineBadge: 'Onlayn',
+        ownerEarningsTitle: 'Barberlar daromadi va mijozlari',
+        totalTodayAll: 'Bugungi jami',
     },
     en: {
         loginBtn: 'Sign In',
@@ -329,6 +375,29 @@ const I18N = {
         roleLabel: 'Role',
         createAccountBtn: 'Create Account',
         statsTitle: 'Statistics',
+        barberPhoneLabel: 'Barber Phone Number',
+        callBarberBtn: '📞 Call',
+        todayStatsTitle: 'Today’s Clients & Earnings',
+        todayClientsLabel: 'Clients Served Today',
+        todayEarningsLabel: 'Today’s Earnings',
+        totalEarningsLabel: 'Total Earnings',
+        myClientsTitle: 'My Clients',
+        addClientBtn: 'Add Client',
+        noClientsYet: 'No saved clients yet.',
+        manualOrderTitle: 'Add Walk-in / Manual Order',
+        selectSavedClient: 'Pick from saved clients (optional)',
+        serviceNameLabel: 'Service',
+        servicePriceLabel: 'Price',
+        timeOptionalLabel: 'Time',
+        markCompletedLabel: 'Client served & paid',
+        addOrderBtn: 'Add Order',
+        markDoneBtn: '✓ Served',
+        completedBadge: 'Served',
+        pendingBadge: 'Pending',
+        manualBadge: 'Walk-in',
+        onlineBadge: 'Online',
+        ownerEarningsTitle: 'Barbers Earnings & Clients',
+        totalTodayAll: 'Total Today',
     }
 };
 
@@ -408,6 +477,52 @@ function esc(str) {
     return String(str ?? '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[s]));
+}
+
+function cleanPhoneHref(phone) {
+    return String(phone || '').replace(/[^\d+]/g, '');
+}
+
+function parsePriceNumber(val) {
+    const digits = String(val ?? '').replace(/[^\d]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+}
+
+function formatMoney(num) {
+    return Number(num || 0).toLocaleString('ru-RU');
+}
+
+function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+function isBookingToday(bk) {
+    if (!bk) return false;
+    if (bk.date_key) return bk.date_key === getTodayKey();
+    const todayRu = new Date().toLocaleDateString('ru-RU');
+    return String(bk.created_at || '').startsWith(todayRu);
+}
+
+function computeBarberStats(barberId, bookingsObj) {
+    const list = Object.values(bookingsObj || {}).filter(bk => bk && bk.barber_id === barberId);
+    let todayClients = 0;
+    let todayEarnings = 0;
+    let totalEarnings = 0;
+    for (const bk of list) {
+        const isDone = bk.status === 'completed' || bk.source === 'manual';
+        if (!isDone) continue;
+        const price = parsePriceNumber(bk.service_price);
+        totalEarnings += price;
+        if (isBookingToday(bk)) {
+            todayClients += 1;
+            todayEarnings += price;
+        }
+    }
+    return { todayClients, todayEarnings, totalEarnings };
 }
 
 function flash(type, msg) {
@@ -954,7 +1069,10 @@ function filterClientSearch() {
                     </div>
                 </div>
                 <p class="muted">📍 ${esc(b.address || t('locationNotSet'))}</p>
-                <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:10px;">${esc(t('bookBtn'))}</a>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                    <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm">${esc(t('bookBtn'))}</a>
+                    ${b.phone ? `<a href="tel:${esc(cleanPhoneHref(b.phone))}" class="btn btn-sm btn-call">${esc(t('callBarberBtn'))}</a>` : ''}
+                </div>
             </div>`).join('')
         : `<p class="muted">${esc(t('noBarbersFound'))}</p>`;
 
@@ -1032,6 +1150,10 @@ async function renderBarberProfile(barberId) {
         ? `<button type="button" class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="openLocationMapModal(null, ${Number(b.lat)}, ${Number(b.lng)}, '${esc(b.address || '')}')">${esc(t('showOnMapBtn'))}</button>`
         : '';
 
+    const callBtn = b.phone
+        ? `<a href="tel:${esc(cleanPhoneHref(b.phone))}" class="btn btn-sm btn-call" style="margin-top:8px;">${esc(t('callBarberBtn'))}: ${esc(b.phone)}</a>`
+        : '';
+
     document.getElementById('app').innerHTML = `
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
@@ -1045,7 +1167,11 @@ async function renderBarberProfile(barberId) {
                 </div>
             </div>
             <div class="grid-2" style="margin-top:16px;">
-                <div><p><strong>${esc(t('ageLabel'))}:</strong> ${esc(b.age || t('notSpecified'))}</p><p><strong>${esc(t('expLabel'))}:</strong> ${esc(b.experience || t('notSpecified'))}</p></div>
+                <div>
+                    <p><strong>${esc(t('ageLabel'))}:</strong> ${esc(b.age || t('notSpecified'))}</p>
+                    <p><strong>${esc(t('expLabel'))}:</strong> ${esc(b.experience || t('notSpecified'))}</p>
+                    ${callBtn}
+                </div>
                 <div><p><strong>${esc(t('locationLabel'))}:</strong> ${esc(b.address || t('locationNotSet'))}</p>${mapBtn}</div>
             </div>
         </div>
@@ -1100,6 +1226,9 @@ async function submitBooking(e) {
         service_price: servicePrice,
         time_slot: timeSlot,
         comment,
+        source: 'online',
+        status: 'pending',
+        date_key: getTodayKey(),
         created_at: new Date().toLocaleString('ru-RU'),
     });
 
@@ -1126,13 +1255,37 @@ async function renderBarberPanel() {
     const barber = b || {};
     const services = barber.services || [];
     const slots = barber.time_slots || [];
-    const myBookings = Object.values(allBookings || {}).filter(x => x.barber_id === bid).reverse();
+    const myClients = barber.clients || [];
+    const stats = computeBarberStats(bid, allBookings);
+    const myBookings = Object.entries(allBookings || {})
+        .filter(([, x]) => x && x.barber_id === bid)
+        .map(([bkId, x]) => ({ ...x, _id: bkId }))
+        .reverse();
 
     window._barberAvatarDraft = barber.avatar || '';
     window._barberPhotosDraft = Array.isArray(barber.photos) ? [...barber.photos] : [];
+    window._barberClientsCache = myClients;
+    window._barberServicesCache = services;
 
     document.getElementById('app').innerHTML = `
         <h1>${esc(t('barberCabinet'))}</h1>
+        <div class="card">
+            <h2>${esc(t('todayStatsTitle'))}</h2>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="muted">${esc(t('todayClientsLabel'))}</div>
+                    <div class="stat-val">${stats.todayClients}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="muted">${esc(t('todayEarningsLabel'))}</div>
+                    <div class="stat-val">${esc(formatMoney(stats.todayEarnings))}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="muted">${esc(t('totalEarningsLabel'))}</div>
+                    <div class="stat-val">${esc(formatMoney(stats.totalEarnings))}</div>
+                </div>
+            </div>
+        </div>
         <div class="grid-2">
             <div class="card">
                 <h2>${esc(t('personalGeoTitle'))}</h2>
@@ -1150,6 +1303,10 @@ async function renderBarberPanel() {
                     <div class="grid-2">
                         <div class="form-group"><label>${esc(t('firstNameLabel'))}</label><input type="text" id="bp_fn" value="${esc(barber.first_name || '')}"></div>
                         <div class="form-group"><label>${esc(t('lastNameLabel'))}</label><input type="text" id="bp_ln" value="${esc(barber.last_name || '')}"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>${esc(t('barberPhoneLabel'))}</label>
+                        <input type="tel" id="bp_phone" placeholder="+998..." value="${esc(barber.phone || '')}">
                     </div>
                     <div class="grid-2">
                         <div class="form-group"><label>${esc(t('ageLabel'))}</label><input type="text" id="bp_age" value="${esc(barber.age || '')}"></div>
@@ -1178,6 +1335,58 @@ async function renderBarberPanel() {
             </div>
             <div>
                 <div class="card">
+                    <h2>${esc(t('manualOrderTitle'))}</h2>
+                    <form onsubmit="addManualOrder(event)">
+                        ${myClients.length ? `
+                        <div class="form-group">
+                            <label>${esc(t('selectSavedClient'))}</label>
+                            <select id="mo_client_pick" onchange="pickSavedClientForOrder(this.value)">
+                                <option value="">-- --</option>
+                                ${myClients.map((c, idx) => `<option value="${idx}">${esc(c.name)} (${esc(c.phone || '')})</option>`).join('')}
+                            </select>
+                        </div>` : ''}
+                        <div class="grid-2">
+                            <div class="form-group"><label>${esc(t('yourNameLabel'))}</label><input type="text" id="mo_name" required></div>
+                            <div class="form-group"><label>${esc(t('phoneLabel'))}</label><input type="tel" id="mo_phone" placeholder="+998..."></div>
+                        </div>
+                        ${services.length ? `
+                        <div class="form-group">
+                            <label>${esc(t('servicesTitle'))}</label>
+                            <select id="mo_srv_pick" onchange="onManualServiceSelect(this.value)">
+                                <option value="">-- --</option>
+                                ${services.map((s, idx) => `<option value="${idx}">${esc(s.name)} — ${esc(s.price)}</option>`).join('')}
+                            </select>
+                        </div>` : ''}
+                        <div class="grid-2">
+                            <div class="form-group"><label>${esc(t('serviceNameLabel'))}</label><input type="text" id="mo_srv_name" required></div>
+                            <div class="form-group"><label>${esc(t('servicePriceLabel'))}</label><input type="text" id="mo_srv_price" placeholder="50 000" required></div>
+                        </div>
+                        <div class="form-group"><label>${esc(t('timeOptionalLabel'))}</label><input type="text" id="mo_time" value="${esc(new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }))}"></div>
+                        <div class="form-group">
+                            <label><input type="checkbox" id="mo_completed" checked> ${esc(t('markCompletedLabel'))}</label>
+                        </div>
+                        <button type="submit" class="btn btn-block">${esc(t('addOrderBtn'))}</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>${esc(t('myClientsTitle'))}</h2>
+                    <form onsubmit="addBarberClient(event)" style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+                        <input type="text" id="bc_name" placeholder="${esc(t('yourNameLabel'))}" style="flex:1;" required>
+                        <input type="tel" id="bc_phone" placeholder="${esc(t('phoneLabel'))}" style="flex:1;">
+                        <button type="submit" class="btn btn-sm">${esc(t('addClientBtn'))}</button>
+                    </form>
+                    ${myClients.length ? myClients.map((c, i) => `
+                        <div class="service-row">
+                            <div><strong>${esc(c.name)}</strong> ${c.phone ? `<span class="muted">(${esc(c.phone)})</span>` : ''}</div>
+                            <div style="display:flex; gap:6px;">
+                                ${c.phone ? `<a href="tel:${esc(cleanPhoneHref(c.phone))}" class="btn btn-sm btn-call">📞</a>` : ''}
+                                <button type="button" class="btn btn-sm btn-danger" onclick="delBarberClient(${i})">${esc(t('delBtn'))}</button>
+                            </div>
+                        </div>`).join('') : `<p class="muted">${esc(t('noClientsYet'))}</p>`}
+                </div>
+
+                <div class="card">
                     <h2>${esc(t('servicesTitle'))}</h2>
                     <form onsubmit="addBarberService(event)" style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
                         <input type="text" id="srv_name" placeholder="Стрижка" style="flex:2;" required>
@@ -1198,12 +1407,26 @@ async function renderBarberPanel() {
         </div>
         <div class="card">
             <h2>${esc(t('bookingsTitle'))}</h2>
-            ${myBookings.length ? myBookings.map(bk => `
-                <div class="service-row">
-                    <div><strong>${esc(bk.client_name)}</strong> (${esc(bk.client_phone)}) — ${esc(bk.service_name)} (${esc(bk.time_slot)})
-                    ${bk.comment ? `<div class="muted">${esc(bk.comment)}</div>` : ''}</div>
-                    <span class="badge badge-success">${esc(bk.created_at || '')}</span>
-                </div>`).join('') : `<p class="muted">${esc(t('noBookings'))}</p>`}
+            ${myBookings.length ? myBookings.map(bk => {
+                const isDone = bk.status === 'completed' || bk.source === 'manual';
+                const nextStatus = isDone ? 'pending' : 'completed';
+                return `
+                <div class="service-row" style="flex-wrap:wrap;">
+                    <div>
+                        <strong>${esc(bk.client_name)}</strong> ${bk.client_phone ? `(${esc(bk.client_phone)})` : ''} — ${esc(bk.service_name)} <strong>(${esc(bk.service_price || '0')})</strong> · ${esc(bk.time_slot || '')}
+                        <div style="margin-top:4px; display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="badge ${isDone ? 'badge-success' : 'badge-warning'}">${esc(isDone ? t('completedBadge') : t('pendingBadge'))}</span>
+                            <span class="badge" style="background:rgba(255,255,255,0.08); color:var(--text-muted);">${esc(bk.source === 'manual' ? t('manualBadge') : t('onlineBadge'))}</span>
+                            <span class="muted" style="font-size:0.82rem;">${esc(bk.created_at || '')}</span>
+                        </div>
+                        ${bk.comment ? `<div class="muted">${esc(bk.comment)}</div>` : ''}
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button type="button" class="btn btn-sm ${isDone ? 'btn-outline' : ''}" onclick="toggleBookingStatus('${esc(bk._id)}', '${nextStatus}')">${isDone ? '↩' : esc(t('markDoneBtn'))}</button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="deleteBooking('${esc(bk._id)}')">✕</button>
+                    </div>
+                </div>`;
+            }).join('') : `<p class="muted">${esc(t('noBookings'))}</p>`}
         </div>
     `;
 
@@ -1277,6 +1500,7 @@ async function saveBarberProfile(e) {
     await dbPatch(`users/barbers/${currentUser.id}`, {
         first_name: document.getElementById('bp_fn').value.trim(),
         last_name: document.getElementById('bp_ln').value.trim(),
+        phone: document.getElementById('bp_phone').value.trim(),
         age: document.getElementById('bp_age').value.trim(),
         experience: document.getElementById('bp_exp').value.trim(),
         address: document.getElementById('bp_addr').value.trim(),
@@ -1290,6 +1514,77 @@ async function saveBarberProfile(e) {
         diplomas
     });
     flash('success', 'Профиль обновлён.');
+}
+
+function pickSavedClientForOrder(idxStr) {
+    if (idxStr === '') return;
+    const c = (window._barberClientsCache || [])[parseInt(idxStr, 10)];
+    if (!c) return;
+    document.getElementById('mo_name').value = c.name || '';
+    document.getElementById('mo_phone').value = c.phone || '';
+}
+
+function onManualServiceSelect(idxStr) {
+    if (idxStr === '') return;
+    const s = (window._barberServicesCache || [])[parseInt(idxStr, 10)];
+    if (!s) return;
+    document.getElementById('mo_srv_name').value = s.name || '';
+    document.getElementById('mo_srv_price').value = s.price || '';
+}
+
+async function addBarberClient(e) {
+    e.preventDefault();
+    const name = document.getElementById('bc_name').value.trim();
+    const phone = document.getElementById('bc_phone').value.trim();
+    if (!name) return;
+    const clients = (await dbGet(`users/barbers/${currentUser.id}/clients`)) || [];
+    clients.push({ name, phone });
+    await dbSet(`users/barbers/${currentUser.id}/clients`, clients);
+    renderBarberPanel();
+}
+
+async function delBarberClient(idx) {
+    const clients = (await dbGet(`users/barbers/${currentUser.id}/clients`)) || [];
+    clients.splice(idx, 1);
+    await dbSet(`users/barbers/${currentUser.id}/clients`, clients);
+    renderBarberPanel();
+}
+
+async function addManualOrder(e) {
+    e.preventDefault();
+    const clientName = document.getElementById('mo_name').value.trim();
+    const clientPhone = document.getElementById('mo_phone').value.trim();
+    const serviceName = document.getElementById('mo_srv_name').value.trim();
+    const servicePrice = document.getElementById('mo_srv_price').value.trim();
+    const timeSlot = document.getElementById('mo_time').value.trim();
+    const completed = document.getElementById('mo_completed').checked;
+
+    await dbPush('bookings', {
+        barber_id: currentUser.id,
+        client_id: 'walkin',
+        client_name: clientName,
+        client_phone: clientPhone,
+        service_name: serviceName,
+        service_price: servicePrice,
+        time_slot: timeSlot,
+        comment: '',
+        source: 'manual',
+        status: completed ? 'completed' : 'pending',
+        date_key: getTodayKey(),
+        created_at: new Date().toLocaleString('ru-RU'),
+    });
+    flash('success', 'Заказ добавлен.');
+    renderBarberPanel();
+}
+
+async function toggleBookingStatus(bkId, nextStatus) {
+    await dbPatch(`bookings/${bkId}`, { status: nextStatus, source: 'online' });
+    renderBarberPanel();
+}
+
+async function deleteBooking(bkId) {
+    await fetch(`${DB_URL}/bookings/${bkId}.json`, { method: 'DELETE' });
+    renderBarberPanel();
 }
 
 async function addBarberService(e) {
@@ -1341,7 +1636,10 @@ async function renderEstablishmentPublic(estId) {
                 ${b.on_duty ? `<span class="badge badge-success">${esc(t('onDuty'))}</span>` : `<span class="badge badge-danger">${esc(t('offDuty'))}</span>`}
                 ${b.is_busy ? `<span class="badge badge-warning">${esc(t('busy'))}</span>` : `<span class="badge badge-success">${esc(t('free'))}</span>`}
             </div>
-            <a href="#barber/${encodeURIComponent(bid)}" class="btn btn-sm" style="margin-top:8px;">${esc(t('openProfileBtn'))}</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <a href="#barber/${encodeURIComponent(bid)}" class="btn btn-sm">${esc(t('openProfileBtn'))}</a>
+                ${b.phone ? `<a href="tel:${esc(cleanPhoneHref(b.phone))}" class="btn btn-sm btn-call">${esc(t('callBarberBtn'))}</a>` : ''}
+            </div>
         </div>`;
     }).join('');
 
@@ -1363,15 +1661,68 @@ async function renderEstablishmentPublic(estId) {
 
 window._estPhotosDraft = [];
 
+function renderOwnerBarberStatsHtml(barberIds, allBarbers, allBookings) {
+    let sumTodayClients = 0;
+    let sumTodayEarnings = 0;
+    let sumTotalEarnings = 0;
+    const rows = barberIds.map(bid => {
+        const b = (allBarbers || {})[bid];
+        if (!b) return '';
+        const st = computeBarberStats(bid, allBookings);
+        sumTodayClients += st.todayClients;
+        sumTodayEarnings += st.todayEarnings;
+        sumTotalEarnings += st.totalEarnings;
+        const name = ((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username;
+        return `
+        <div class="service-row" style="flex-wrap:wrap;">
+            <div>
+                <strong>${esc(name)}</strong> <span class="muted">@${esc(b.username || bid)}</span>
+                ${b.phone ? `<div class="muted" style="font-size:0.84rem;">📞 ${esc(b.phone)}</div>` : ''}
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+                <span>${esc(t('todayClientsLabel'))}: <strong>${st.todayClients}</strong></span>
+                <span>${esc(t('todayEarningsLabel'))}: <strong style="color:var(--accent);">${esc(formatMoney(st.todayEarnings))}</strong></span>
+                <span class="muted">${esc(t('totalEarningsLabel'))}: <strong>${esc(formatMoney(st.totalEarnings))}</strong></span>
+            </div>
+        </div>`;
+    }).join('');
+
+    return `
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="muted">${esc(t('totalTodayAll'))} (${esc(t('todayClientsLabel'))})</div>
+                <div class="stat-val">${sumTodayClients}</div>
+            </div>
+            <div class="stat-box">
+                <div class="muted">${esc(t('totalTodayAll'))} (${esc(t('todayEarningsLabel'))})</div>
+                <div class="stat-val">${esc(formatMoney(sumTodayEarnings))}</div>
+            </div>
+            <div class="stat-box">
+                <div class="muted">${esc(t('totalEarningsLabel'))}</div>
+                <div class="stat-val">${esc(formatMoney(sumTotalEarnings))}</div>
+            </div>
+        </div>
+        ${rows || `<p class="muted">${esc(t('noBarbersFound'))}</p>`}
+    `;
+}
+
 async function renderEstablishmentPanel() {
     if (!currentUser || currentUser.role !== 'establishment') return navigate('home');
-    const [est, allBarbers] = await Promise.all([dbGet(`users/establishments/${currentUser.id}`), dbGet('users/barbers')]);
+    const [est, allBarbers, allBookings] = await Promise.all([
+        dbGet(`users/establishments/${currentUser.id}`),
+        dbGet('users/barbers'),
+        dbGet('bookings')
+    ]);
     const e = est || {};
     const estBarbers = e.barbers || [];
     window._estPhotosDraft = Array.isArray(e.photos) ? [...e.photos] : [];
 
     document.getElementById('app').innerHTML = `
         <h1>${esc(t('estCabinet'))}</h1>
+        <div class="card">
+            <h2>${esc(t('ownerEarningsTitle'))}</h2>
+            ${renderOwnerBarberStatsHtml(estBarbers, allBarbers, allBookings)}
+        </div>
         <div class="grid-2">
             <div class="card">
                 <h2>${esc(t('estDataTitle'))}</h2>
@@ -1477,10 +1828,20 @@ async function remEstBarber(bid) {
 // --- PAGE: ADMIN ---
 async function renderAdminPanel() {
     if (!currentUser || currentUser.role !== 'admin') return navigate('home');
-    const [admins, barbers, ests] = await Promise.all([dbGet('users/admins'), dbGet('users/barbers'), dbGet('users/establishments')]);
+    const [admins, barbers, ests, allBookings] = await Promise.all([
+        dbGet('users/admins'),
+        dbGet('users/barbers'),
+        dbGet('users/establishments'),
+        dbGet('bookings')
+    ]);
+    const allBarberIds = Object.keys(barbers || {});
 
     document.getElementById('app').innerHTML = `
         <h1>${esc(t('adminCabinet'))}</h1>
+        <div class="card">
+            <h2>${esc(t('ownerEarningsTitle'))}</h2>
+            ${renderOwnerBarberStatsHtml(allBarberIds, barbers, allBookings)}
+        </div>
         <div class="grid-2">
             <div class="card">
                 <h2>${esc(t('designThemesTitle'))}</h2>
