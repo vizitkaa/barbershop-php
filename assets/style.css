@@ -418,6 +418,31 @@ h2 { font-size: 1.32rem; color: var(--accent); }
     margin-top: 4px;
 }
 
+.qr-card-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.qr-box {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    min-width: 184px;
+    min-height: 184px;
+}
+
+.qr-box img,
+.qr-box canvas {
+    display: block;
+    border-radius: 6px;
+}
+
 /* --- Forms --- */
 .form-group { margin-bottom: 14px; }
 label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }

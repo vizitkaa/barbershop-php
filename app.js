@@ -138,6 +138,12 @@ const I18N = {
         onlineBadge: 'Онлайн',
         ownerEarningsTitle: 'Заработок и клиенты барберов',
         totalTodayAll: 'Итого по всем сегодня',
+        qrShareTitle: 'QR-код и ссылка на вашу страницу',
+        qrShareSub: 'Покажите QR-код клиенту или скачайте его для визиток, зеркала и соцсетей.',
+        downloadQrBtn: '📥 Скачать QR-код',
+        copyLinkBtn: '📋 Скопировать ссылку',
+        shareBtn: '📤 Поделиться',
+        linkCopiedMsg: 'Ссылка скопирована!',
     },
     uz: {
         loginBtn: 'Kirish',
@@ -268,6 +274,12 @@ const I18N = {
         onlineBadge: 'Onlayn',
         ownerEarningsTitle: 'Barberlar daromadi va mijozlari',
         totalTodayAll: 'Bugungi jami',
+        qrShareTitle: 'Sahifangiz uchun QR-kod va havola',
+        qrShareSub: 'Mijozlarga QR-kodni ko‘rsating yoki vizitka va ijtimoiy tarmoqlar uchun yuklab oling.',
+        downloadQrBtn: '📥 QR-kodni yuklab olish',
+        copyLinkBtn: '📋 Havolani nusxalash',
+        shareBtn: '📤 Ulashish',
+        linkCopiedMsg: 'Havola nusxalandi!',
     },
     en: {
         loginBtn: 'Sign In',
@@ -398,6 +410,12 @@ const I18N = {
         onlineBadge: 'Online',
         ownerEarningsTitle: 'Barbers Earnings & Clients',
         totalTodayAll: 'Total Today',
+        qrShareTitle: 'Your Page QR Code & Link',
+        qrShareSub: 'Show this QR code to clients or download it for business cards and social media.',
+        downloadQrBtn: '📥 Download QR Code',
+        copyLinkBtn: '📋 Copy Link',
+        shareBtn: '📤 Share',
+        linkCopiedMsg: 'Link copied!',
     }
 };
 
@@ -523,6 +541,91 @@ function computeBarberStats(barberId, bookingsObj) {
         }
     }
     return { todayClients, todayEarnings, totalEarnings };
+}
+
+// --- QR Code & Share Helpers ---
+function getPublicPageUrl(hashPath) {
+    return `${window.location.origin}${window.location.pathname}#${hashPath}`;
+}
+
+function renderQrSectionHtml(boxId, url, title, fileSlug) {
+    return `
+    <div class="card">
+        <h2>🔗 ${esc(t('qrShareTitle'))}</h2>
+        <p class="muted" style="margin-bottom:14px;">${esc(t('qrShareSub'))}</p>
+        <div class="qr-card-wrap">
+            <div class="qr-box" id="${esc(boxId)}"></div>
+            <div style="flex:1; min-width:220px;">
+                <div class="form-group">
+                    <input type="text" value="${esc(url)}" readonly onclick="this.select()">
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" onclick="downloadQrCode('${esc(boxId)}', '${esc(fileSlug)}')">${esc(t('downloadQrBtn'))}</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="copyPublicLink('${esc(url)}')">${esc(t('copyLinkBtn'))}</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="sharePublicLink('${esc(url)}', '${esc(title)}')">${esc(t('shareBtn'))}</button>
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+
+function initQrCode(boxId, url) {
+    const el = document.getElementById(boxId);
+    if (!el) return;
+    el.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+        new QRCode(el, {
+            text: url,
+            width: 160,
+            height: 160,
+            colorDark: '#0f1115',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    } else {
+        const img = document.createElement('img');
+        img.width = 160;
+        img.height = 160;
+        img.alt = 'QR Code';
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+        el.appendChild(img);
+    }
+}
+
+function downloadQrCode(boxId, fileSlug) {
+    const el = document.getElementById(boxId);
+    if (!el) return;
+    const canvas = el.querySelector('canvas');
+    const img = el.querySelector('img');
+    const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+    if (!dataUrl) return;
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `${fileSlug || 'barber-qr'}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+}
+
+async function copyPublicLink(url) {
+    try {
+        await navigator.clipboard.writeText(url);
+        flash('success', t('linkCopiedMsg'));
+    } catch {
+        prompt(t('copyLinkBtn'), url);
+    }
+}
+
+async function sharePublicLink(url, title) {
+    if (navigator.share) {
+        try {
+            await navigator.share({ title: title || 'BARBER PRO', url });
+            return;
+        } catch {
+            // user cancelled or unsupported
+        }
+    }
+    copyPublicLink(url);
 }
 
 function flash(type, msg) {
@@ -1267,6 +1370,9 @@ async function renderBarberPanel() {
     window._barberClientsCache = myClients;
     window._barberServicesCache = services;
 
+    const barberPublicUrl = getPublicPageUrl(`barber/${encodeURIComponent(bid)}`);
+    const barberTitle = ((barber.first_name || '') + ' ' + (barber.last_name || '')).trim() || barber.username || bid;
+
     document.getElementById('app').innerHTML = `
         <h1>${esc(t('barberCabinet'))}</h1>
         <div class="card">
@@ -1405,6 +1511,7 @@ async function renderBarberPanel() {
                 </div>
             </div>
         </div>
+        ${renderQrSectionHtml('barberQrBox', barberPublicUrl, barberTitle, `qr-barber-${bid}`)}
         <div class="card">
             <h2>${esc(t('bookingsTitle'))}</h2>
             ${myBookings.length ? myBookings.map(bk => {
@@ -1432,6 +1539,7 @@ async function renderBarberPanel() {
 
     renderBarberAvatarPreview();
     renderBarberPhotosPreview();
+    initQrCode('barberQrBox', barberPublicUrl);
 }
 
 function renderBarberAvatarPreview() {
@@ -1716,9 +1824,12 @@ async function renderEstablishmentPanel() {
     const e = est || {};
     const estBarbers = e.barbers || [];
     window._estPhotosDraft = Array.isArray(e.photos) ? [...e.photos] : [];
+    const estPublicUrl = getPublicPageUrl(`est/${encodeURIComponent(currentUser.id)}`);
+    const estTitle = e.name || e.username || currentUser.id;
 
     document.getElementById('app').innerHTML = `
         <h1>${esc(t('estCabinet'))}</h1>
+        ${renderQrSectionHtml('estQrBox', estPublicUrl, estTitle, `qr-shop-${currentUser.id}`)}
         <div class="card">
             <h2>${esc(t('ownerEarningsTitle'))}</h2>
             ${renderOwnerBarberStatsHtml(estBarbers, allBarbers, allBookings)}
@@ -1759,6 +1870,7 @@ async function renderEstablishmentPanel() {
         </div>
     `;
     renderEstPhotosPreview();
+    initQrCode('estQrBox', estPublicUrl);
 }
 
 function renderEstPhotosPreview() {
@@ -1789,6 +1901,7 @@ async function handleEstPhotoFiles(input) {
 function removeEstPhoto(idx) {
     window._estPhotosDraft.splice(idx, 1);
     renderEstPhotosPreview();
+    initQrCode('estQrBox', estPublicUrl);
 }
 
 async function saveEstPanel(e) {
