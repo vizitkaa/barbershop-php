@@ -1,15 +1,375 @@
 const DB_URL = 'https://b4rbersh0p-default-rtdb.firebaseio.com';
 
 const THEMES = {
-    default: 'Классический (Тёмный + Золото)',
-    newyear: 'Новый год (Зима + Снег)',
-    halloween: 'Хэллоуин (Тыква + Ночь)',
-    spring: 'Весна / Навруз (Свежий)',
-    vip: 'Премиум (Изумруд)',
+    default: 'Классический (Золото + Огонь)',
+    newyear: 'Новый год (Зима + Неон)',
+    halloween: 'Хэллоуин (Тыква + Неон)',
+    spring: 'Весна / Навруз (Изумруд)',
+    vip: 'Премиум (VIP Золото)',
 };
 
+const I18N = {
+    ru: {
+        loginBtn: 'Вход',
+        logoutBtn: 'Выйти',
+        searchBarbersNav: 'Поиск барберов',
+        barberPanelNav: 'Кабинет барбера',
+        myProfileNav: 'Мой профиль',
+        estPanelNav: 'Кабинет заведения',
+        estPageNav: 'Страница заведения',
+        adminPanelNav: 'Админ-панель',
+        footerTagline: 'Онлайн-запись к барберам',
+        heroBadge: 'Стиль • Скорость • Комфорт',
+        heroTitle: 'Лучшие барберы рядом с вами',
+        heroSub: 'Выбирайте мастера по фото работ, локации на карте и удобному времени.',
+        welcomeTitle: 'Добро пожаловать',
+        welcomeSub: 'Выберите роль для входа в систему:',
+        tabClient: 'Клиент',
+        tabBarber: 'Барбер',
+        tabEst: 'Заведение',
+        tabAdmin: 'Админ',
+        anonBtn: 'Войти анонимно (без регистрации)',
+        orText: 'или войдите по логину',
+        clientLoginTitle: 'Вход в аккаунт',
+        loginLabel: 'Логин',
+        passwordLabel: 'Пароль',
+        signInBtn: 'Войти',
+        noAccountText: 'Нет аккаунта?',
+        createAccountLink: 'Создать аккаунт',
+        registerTitle: 'Создать аккаунт клиента',
+        yourNameLabel: 'Ваше имя',
+        phoneLabel: 'Телефон',
+        registerBtn: 'Создать аккаунт',
+        hasAccountText: 'Уже есть аккаунт?',
+        backToLoginLink: 'Войти',
+        barberLoginTitle: 'Вход для барбера',
+        estLoginTitle: 'Вход для заведения',
+        adminLoginTitle: 'Вход для администратора',
+        clientDashboard: 'Личный кабинет клиента',
+        nearbyTitle: 'Найти барбера поблизости',
+        nearbySub: 'Включите GPS или выберите точку на карте — покажем 5 ближайших барберов.',
+        enableGpsBtn: '📍 Включить GPS',
+        openMapBtn: '🗺️ Открыть карту',
+        recentBarbersTitle: 'Ваши последние барберы',
+        noRecentBarbers: 'Вы ещё не записывались к барберам.',
+        searchTitle: 'Поиск барберов и заведений',
+        searchPlaceholder: 'Введите ник барбера или название заведения...',
+        barbersHeading: 'Барберы',
+        estsHeading: 'Заведения',
+        noBarbersFound: 'Барберы не найдены.',
+        noEstsFound: 'Заведения не найдены.',
+        openProfileBtn: 'Открыть профиль',
+        bookBtn: 'Записаться',
+        openEstBtn: 'Открыть заведение',
+        locationNotSet: 'Локация не выбрана',
+        onDuty: 'На работе',
+        offDuty: 'Не на работе',
+        busy: 'Занят',
+        free: 'Свободен',
+        ageLabel: 'Возраст',
+        expLabel: 'Стаж',
+        locationLabel: 'Локация',
+        notSpecified: 'Не указано',
+        diplomasTitle: 'Дипломы и сертификаты',
+        servicesTitle: 'Услуги и цены',
+        noServicesYet: 'Барбер пока не добавил услуги.',
+        showOnMapBtn: '🗺️ Показать на карте',
+        bookingTitle: 'Запись к барберу',
+        slotLabel: 'Время стрижки (выбрано барбером)',
+        commentLabel: 'Комментарий (необязательно)',
+        cancelBtn: 'Отмена',
+        confirmBookingBtn: 'Подтвердить запись',
+        mapModalTitle: 'Выбор локации на карте',
+        mapModalViewTitle: 'Локация на карте',
+        mapModalHint: 'Нажмите на карту, перетащите метку или включите GPS.',
+        mapAddrLabel: 'Адрес / ориентир',
+        mapConfirmBtn: 'Подтвердить локацию',
+        barberCabinet: 'Кабинет барбера',
+        personalGeoTitle: 'Личные данные, фото и локация',
+        firstNameLabel: 'Имя',
+        lastNameLabel: 'Фамилия',
+        avatarLabel: 'Фото профиля (из галереи или папки)',
+        choosePhotoBtn: '📷 Выбрать фото',
+        choosePhotosBtn: '📷 Выбрать фото из галереи / папки',
+        workPhotosLabel: 'Фото работ (из галереи или папки)',
+        saveProfileBtn: 'Сохранить профиль',
+        addBtn: 'Добавить',
+        delBtn: 'Удалить',
+        bookingsTitle: 'Записи клиентов',
+        noBookings: 'Пока нет записей.',
+        estCabinet: 'Кабинет заведения',
+        estDataTitle: 'Данные, локация и фото заведения',
+        estNameLabel: 'Название',
+        estDescLabel: 'Описание',
+        estMaxLabel: 'Максимум барберов',
+        estPhotosLabel: 'Фотографии заведения (из галереи или папки)',
+        saveBtn: 'Сохранить',
+        estBarbersTitle: 'Барберы заведения',
+        adminCabinet: 'Панель администратора',
+        designThemesTitle: 'Дизайн и праздничные темы',
+        themeLabel: 'Тема оформления',
+        siteTitleLabel: 'Название сайта',
+        bannerLabel: 'Праздничный баннер',
+        applyDesignBtn: 'Применить дизайн',
+        createUsersTitle: 'Регистрация админов, барберов и заведений',
+        roleLabel: 'Роль',
+        createAccountBtn: 'Создать аккаунт',
+        statsTitle: 'Статистика',
+    },
+    uz: {
+        loginBtn: 'Kirish',
+        logoutBtn: 'Chiqish',
+        searchBarbersNav: 'Barber qidirish',
+        barberPanelNav: 'Barber kabineti',
+        myProfileNav: 'Mening profilim',
+        estPanelNav: 'Barberxona kabineti',
+        estPageNav: 'Barberxona sahifasi',
+        adminPanelNav: 'Admin paneli',
+        footerTagline: 'Barberlarga onlayn yozilish',
+        heroBadge: 'Uslub • Tezlik • Qulaylik',
+        heroTitle: 'Eng yaxshi barberlar yoningizda',
+        heroSub: 'Ish rasmlari, xaritadagi joylashuv va qulay vaqt bo‘yicha usta tanlang.',
+        welcomeTitle: 'Xush kelibsiz',
+        welcomeSub: 'Tizimga kirish turini tanlang:',
+        tabClient: 'Mijoz',
+        tabBarber: 'Barber',
+        tabEst: 'Barberxona',
+        tabAdmin: 'Admin',
+        anonBtn: 'Anonim kirish (ro‘yxatdan o‘tmasdan)',
+        orText: 'yoki login bilan kiring',
+        clientLoginTitle: 'Akkauntga kirish',
+        loginLabel: 'Login',
+        passwordLabel: 'Parol',
+        signInBtn: 'Kirish',
+        noAccountText: 'Akkauntingiz yo‘qmi?',
+        createAccountLink: 'Akkaunt yaratish',
+        registerTitle: 'Mijoz akkauntini yaratish',
+        yourNameLabel: 'Ismingiz',
+        phoneLabel: 'Telefon',
+        registerBtn: 'Akkaunt yaratish',
+        hasAccountText: 'Akkauntingiz bormi?',
+        backToLoginLink: 'Kirish',
+        barberLoginTitle: 'Barber uchun kirish',
+        estLoginTitle: 'Barberxona uchun kirish',
+        adminLoginTitle: 'Administrator uchun kirish',
+        clientDashboard: 'Mijoz kabineti',
+        nearbyTitle: 'Yaqin atrofdagi barberni topish',
+        nearbySub: 'GPS ni yoqing yoki xaritadan nuqta tanlang — eng yaqin 5 ta barberni ko‘rsatamiz.',
+        enableGpsBtn: '📍 GPS ni yoqish',
+        openMapBtn: '🗺️ Xaritani ochish',
+        recentBarbersTitle: 'Oxirgi barberlaringiz',
+        noRecentBarbers: 'Siz hali barberga yozilmagansiz.',
+        searchTitle: 'Barber va barberxonalarni qidirish',
+        searchPlaceholder: 'Barber niki yoki barberxona nomini kiriting...',
+        barbersHeading: 'Barberlar',
+        estsHeading: 'Barberxonalar',
+        noBarbersFound: 'Barberlar topilmadi.',
+        noEstsFound: 'Barberxonalar topilmadi.',
+        openProfileBtn: 'Profilni ochish',
+        bookBtn: 'Yozilish',
+        openEstBtn: 'Barberxonani ochish',
+        locationNotSet: 'Joylashuv tanlanmagan',
+        onDuty: 'Ishda',
+        offDuty: 'Ishda emas',
+        busy: 'Band',
+        free: 'Bo‘sh',
+        ageLabel: 'Yosh',
+        expLabel: 'Tajriba',
+        locationLabel: 'Manzil',
+        notSpecified: 'Ko‘rsatilmagan',
+        diplomasTitle: 'Diplom va sertifikatlar',
+        servicesTitle: 'Xizmatlar va narxlar',
+        noServicesYet: 'Barber hali xizmat qo‘shmagan.',
+        showOnMapBtn: '🗺️ Xaritada ko‘rish',
+        bookingTitle: 'Barberga yozilish',
+        slotLabel: 'Sartarosh vaqti',
+        commentLabel: 'Izoh (ixtiyoriy)',
+        cancelBtn: 'Bekor qilish',
+        confirmBookingBtn: 'Yozilishni tasdiqlash',
+        mapModalTitle: 'Xaritadan joylashuvni tanlash',
+        mapModalViewTitle: 'Xaritadagi joylashuv',
+        mapModalHint: 'Xaritaga bosing, belgini suring yoki GPS ni yoqing.',
+        mapAddrLabel: 'Manzil / mo‘ljal',
+        mapConfirmBtn: 'Joylashuvni tasdiqlash',
+        barberCabinet: 'Barber kabineti',
+        personalGeoTitle: 'Shaxsiy ma’lumotlar, rasm va joylashuv',
+        firstNameLabel: 'Ism',
+        lastNameLabel: 'Familiya',
+        avatarLabel: 'Profil rasmi (galereya yoki papkadan)',
+        choosePhotoBtn: '📷 Rasm tanlash',
+        choosePhotosBtn: '📷 Galereya / papkadan rasm tanlash',
+        workPhotosLabel: 'Ishlar rasmi (galereya yoki papkadan)',
+        saveProfileBtn: 'Profilni saqlash',
+        addBtn: 'Qo‘shish',
+        delBtn: 'O‘chirish',
+        bookingsTitle: 'Mijozlar yozuvlari',
+        noBookings: 'Hozircha yozuvlar yo‘q.',
+        estCabinet: 'Barberxona kabineti',
+        estDataTitle: 'Ma’lumotlar, joylashuv va rasmlar',
+        estNameLabel: 'Nomi',
+        estDescLabel: 'Tavsif',
+        estMaxLabel: 'Maksimal barberlar soni',
+        estPhotosLabel: 'Barberxona rasmlari (galereya yoki papkadan)',
+        saveBtn: 'Saqlash',
+        estBarbersTitle: 'Barberxona ustalari',
+        adminCabinet: 'Administrator paneli',
+        designThemesTitle: 'Dizayn va bayram mavzulari',
+        themeLabel: 'Mavzu',
+        siteTitleLabel: 'Sayt nomi',
+        bannerLabel: 'Bayram banneri',
+        applyDesignBtn: 'Dizaynni qo‘llash',
+        createUsersTitle: 'Admin, barber va barberxona yaratish',
+        roleLabel: 'Rol',
+        createAccountBtn: 'Akkaunt yaratish',
+        statsTitle: 'Statistika',
+    },
+    en: {
+        loginBtn: 'Sign In',
+        logoutBtn: 'Log Out',
+        searchBarbersNav: 'Find Barbers',
+        barberPanelNav: 'Barber Panel',
+        myProfileNav: 'My Profile',
+        estPanelNav: 'Shop Panel',
+        estPageNav: 'Shop Page',
+        adminPanelNav: 'Admin Panel',
+        footerTagline: 'Online Barber Booking',
+        heroBadge: 'Style • Speed • Comfort',
+        heroTitle: 'Top Barbers Near You',
+        heroSub: 'Choose a master by work photos, map location, and available time slots.',
+        welcomeTitle: 'Welcome',
+        welcomeSub: 'Choose how you want to sign in:',
+        tabClient: 'Client',
+        tabBarber: 'Barber',
+        tabEst: 'Barbershop',
+        tabAdmin: 'Admin',
+        anonBtn: 'Continue Anonymously',
+        orText: 'or sign in with credentials',
+        clientLoginTitle: 'Client Sign In',
+        loginLabel: 'Username',
+        passwordLabel: 'Password',
+        signInBtn: 'Sign In',
+        noAccountText: 'Don’t have an account?',
+        createAccountLink: 'Create Account',
+        registerTitle: 'Create Client Account',
+        yourNameLabel: 'Your Name',
+        phoneLabel: 'Phone',
+        registerBtn: 'Create Account',
+        hasAccountText: 'Already have an account?',
+        backToLoginLink: 'Sign In',
+        barberLoginTitle: 'Barber Sign In',
+        estLoginTitle: 'Barbershop Sign In',
+        adminLoginTitle: 'Admin Sign In',
+        clientDashboard: 'Client Dashboard',
+        nearbyTitle: 'Find Nearest Barbers',
+        nearbySub: 'Enable GPS or pick a point on the map to see the 5 closest barbers.',
+        enableGpsBtn: '📍 Enable GPS',
+        openMapBtn: '🗺️ Open Map',
+        recentBarbersTitle: 'Your Recent Barbers',
+        noRecentBarbers: 'You haven’t booked any barbers yet.',
+        searchTitle: 'Search Barbers & Shops',
+        searchPlaceholder: 'Search by barber username or shop name...',
+        barbersHeading: 'Barbers',
+        estsHeading: 'Barbershops',
+        noBarbersFound: 'No barbers found.',
+        noEstsFound: 'No shops found.',
+        openProfileBtn: 'Open Profile',
+        bookBtn: 'Book Now',
+        openEstBtn: 'Open Shop',
+        locationNotSet: 'Location not selected',
+        onDuty: 'On Duty',
+        offDuty: 'Off Duty',
+        busy: 'Busy',
+        free: 'Available',
+        ageLabel: 'Age',
+        expLabel: 'Experience',
+        locationLabel: 'Location',
+        notSpecified: 'Not specified',
+        diplomasTitle: 'Diplomas & Certificates',
+        servicesTitle: 'Services & Prices',
+        noServicesYet: 'No services added yet.',
+        showOnMapBtn: '🗺️ Show on Map',
+        bookingTitle: 'Book Appointment',
+        slotLabel: 'Time Slot',
+        commentLabel: 'Comment (optional)',
+        cancelBtn: 'Cancel',
+        confirmBookingBtn: 'Confirm Booking',
+        mapModalTitle: 'Pick Location on Map',
+        mapModalViewTitle: 'Location on Map',
+        mapModalHint: 'Tap the map, drag the pin, or enable GPS.',
+        mapAddrLabel: 'Address / Landmark',
+        mapConfirmBtn: 'Confirm Location',
+        barberCabinet: 'Barber Dashboard',
+        personalGeoTitle: 'Profile, Photos & Location',
+        firstNameLabel: 'First Name',
+        lastNameLabel: 'Last Name',
+        avatarLabel: 'Profile Photo (from gallery or folder)',
+        choosePhotoBtn: '📷 Choose Photo',
+        choosePhotosBtn: '📷 Choose Photos from Gallery / Folder',
+        workPhotosLabel: 'Work Photos (from gallery or folder)',
+        saveProfileBtn: 'Save Profile',
+        addBtn: 'Add',
+        delBtn: 'Delete',
+        bookingsTitle: 'Client Bookings',
+        noBookings: 'No bookings yet.',
+        estCabinet: 'Barbershop Dashboard',
+        estDataTitle: 'Shop Info, Location & Photos',
+        estNameLabel: 'Shop Name',
+        estDescLabel: 'Description',
+        estMaxLabel: 'Max Barbers',
+        estPhotosLabel: 'Shop Photos (from gallery or folder)',
+        saveBtn: 'Save',
+        estBarbersTitle: 'Shop Barbers',
+        adminCabinet: 'Admin Panel',
+        designThemesTitle: 'Design & Themes',
+        themeLabel: 'Theme',
+        siteTitleLabel: 'Site Title',
+        bannerLabel: 'Banner Text',
+        applyDesignBtn: 'Apply Design',
+        createUsersTitle: 'Create Admin, Barber & Shop Accounts',
+        roleLabel: 'Role',
+        createAccountBtn: 'Create Account',
+        statsTitle: 'Statistics',
+    }
+};
+
+let currentLang = localStorage.getItem('barber_lang') || 'ru';
 let currentUser = JSON.parse(localStorage.getItem('barber_user') || 'null');
 let siteSettings = { theme: 'default', site_title: 'BARBER PRO', banner_text: '' };
+
+function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
+}
+
+function setLanguage(lang) {
+    if (!I18N[lang]) return;
+    currentLang = lang;
+    localStorage.setItem('barber_lang', lang);
+    applyStaticTranslations();
+    handleRoute();
+}
+
+function applyStaticTranslations() {
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+    });
+    const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    };
+    setText('bmTitle', t('bookingTitle'));
+    setText('bmNameLabel', t('yourNameLabel'));
+    setText('bmPhoneLabel', t('phoneLabel'));
+    setText('bmSlotLabel', t('slotLabel'));
+    setText('bmCommentLabel', t('commentLabel'));
+    setText('bmCancelBtn', t('cancelBtn'));
+    setText('bookSubmitBtn', t('confirmBookingBtn'));
+    setText('mapGpsBtn', t('enableGpsBtn'));
+    setText('mapAddrLabel', t('mapAddrLabel'));
+    setText('mapCancelBtn', t('cancelBtn'));
+    setText('mapConfirmBtn', t('mapConfirmBtn'));
+    setText('footerTagline', t('footerTagline'));
+}
 
 // --- Firebase RTDB REST helpers ---
 async function dbGet(path) {
@@ -67,10 +427,207 @@ function logout() {
     navigate('home');
 }
 
+// --- Image Upload & Client-Side Compression (Gallery on Android / Folder on PC) ---
+function compressImageFile(file, maxSize = 900, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = ev => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image'));
+            img.onload = () => {
+                let w = img.width;
+                let h = img.height;
+                if (w > maxSize || h > maxSize) {
+                    if (w > h) {
+                        h = Math.round((h * maxSize) / w);
+                        w = maxSize;
+                    } else {
+                        w = Math.round((w * maxSize) / h);
+                        h = maxSize;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+// --- Reusable GPS + Interactive Leaflet Map Picker ---
+let _leafletMap = null;
+let _leafletMarker = null;
+let _mapTargetPrefix = null;
+let _mapReadOnly = false;
+let _mapPendingLat = 41.2995;
+let _mapPendingLng = 69.2401;
+
+async function reverseGeocode(lat, lng) {
+    try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${currentLang}`;
+        const res = await fetch(url);
+        if (!res.ok) return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        const data = await res.json();
+        return data.display_name || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    } catch {
+        return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    }
+}
+
+function updateLocationSummaryUI(prefix) {
+    const addr = document.getElementById(`${prefix}_addr`)?.value || '';
+    const lat = document.getElementById(`${prefix}_lat`)?.value || '';
+    const lng = document.getElementById(`${prefix}_lng`)?.value || '';
+    const box = document.getElementById(`${prefix}_loc_display`);
+    if (!box) return;
+    if (addr || (lat && lng)) {
+        box.innerHTML = `<strong>📍 ${esc(addr || t('locationLabel'))}</strong>` +
+            (lat && lng ? `<div class="muted" style="font-size:0.82rem;">GPS: ${esc(lat)}, ${esc(lng)}</div>` : '');
+    } else {
+        box.innerHTML = `<span class="muted">${esc(t('locationNotSet'))}</span>`;
+    }
+}
+
+function detectGeoFor(prefix) {
+    if (!navigator.geolocation) return alert('Геолокация не поддерживается.');
+    navigator.geolocation.getCurrentPosition(async pos => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        document.getElementById(`${prefix}_lat`).value = lat.toFixed(6);
+        document.getElementById(`${prefix}_lng`).value = lng.toFixed(6);
+        const addr = await reverseGeocode(lat, lng);
+        document.getElementById(`${prefix}_addr`).value = addr;
+        updateLocationSummaryUI(prefix);
+        flash('success', `GPS: ${addr}`);
+    }, () => alert('Разрешите доступ к геолокации в настройках браузера/телефона.'));
+}
+
+function openLocationMapModal(prefix, viewLat = null, viewLng = null, viewAddr = '') {
+    _mapTargetPrefix = prefix;
+    _mapReadOnly = prefix === null;
+
+    const existingLat = _mapReadOnly ? viewLat : parseFloat(document.getElementById(`${prefix}_lat`)?.value);
+    const existingLng = _mapReadOnly ? viewLng : parseFloat(document.getElementById(`${prefix}_lng`)?.value);
+    const existingAddr = _mapReadOnly ? viewAddr : (document.getElementById(`${prefix}_addr`)?.value || '');
+
+    _mapPendingLat = Number.isFinite(existingLat) && existingLat !== 0 ? existingLat : 41.2995;
+    _mapPendingLng = Number.isFinite(existingLng) && existingLng !== 0 ? existingLng : 69.2401;
+
+    document.getElementById('mapModalTitle').textContent = _mapReadOnly ? t('mapModalViewTitle') : t('mapModalTitle');
+    document.getElementById('mapModalHint').style.display = _mapReadOnly ? 'none' : 'block';
+    document.getElementById('mapGpsBtn').style.display = _mapReadOnly ? 'none' : 'inline-flex';
+    document.getElementById('mapConfirmBtn').style.display = _mapReadOnly ? 'none' : 'inline-flex';
+    const addrInput = document.getElementById('mapModalAddress');
+    addrInput.value = existingAddr;
+    addrInput.readOnly = _mapReadOnly;
+    document.getElementById('mapSelectedCoords').textContent = `${_mapPendingLat.toFixed(5)}, ${_mapPendingLng.toFixed(5)}`;
+
+    document.getElementById('mapModal').classList.add('open');
+
+    setTimeout(() => {
+        if (typeof L === 'undefined') {
+            flash('error', 'Карта не загрузилась (проверьте интернет). Используйте кнопку GPS.');
+            return;
+        }
+        if (!_leafletMap) {
+            _leafletMap = L.map('leafletMapBox').setView([_mapPendingLat, _mapPendingLng], 14);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(_leafletMap);
+            _leafletMarker = L.marker([_mapPendingLat, _mapPendingLng], { draggable: !_mapReadOnly }).addTo(_leafletMap);
+
+            _leafletMap.on('click', async e => {
+                if (_mapReadOnly) return;
+                await setMapModalPoint(e.latlng.lat, e.latlng.lng);
+            });
+            _leafletMarker.on('dragend', async () => {
+                if (_mapReadOnly) return;
+                const pos = _leafletMarker.getLatLng();
+                await setMapModalPoint(pos.lat, pos.lng);
+            });
+        } else {
+            _leafletMap.invalidateSize();
+            _leafletMap.setView([_mapPendingLat, _mapPendingLng], 14);
+            _leafletMarker.setLatLng([_mapPendingLat, _mapPendingLng]);
+            if (_leafletMarker.dragging) {
+                if (_mapReadOnly) _leafletMarker.dragging.disable();
+                else _leafletMarker.dragging.enable();
+            }
+        }
+    }, 120);
+}
+
+async function setMapModalPoint(lat, lng) {
+    _mapPendingLat = lat;
+    _mapPendingLng = lng;
+    if (_leafletMarker) _leafletMarker.setLatLng([lat, lng]);
+    if (_leafletMap) _leafletMap.panTo([lat, lng]);
+    document.getElementById('mapSelectedCoords').textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    const addr = await reverseGeocode(lat, lng);
+    document.getElementById('mapModalAddress').value = addr;
+}
+
+function useGpsInMapModal() {
+    if (!navigator.geolocation) return alert('Геолокация не поддерживается.');
+    navigator.geolocation.getCurrentPosition(async pos => {
+        await setMapModalPoint(pos.coords.latitude, pos.coords.longitude);
+        if (_leafletMap) _leafletMap.setView([pos.coords.latitude, pos.coords.longitude], 16);
+    }, () => alert('Разрешите доступ к геолокации.'));
+}
+
+function closeMapModal() {
+    document.getElementById('mapModal').classList.remove('open');
+}
+
+function confirmMapLocation() {
+    if (_mapTargetPrefix === 'client_nearest') {
+        closeMapModal();
+        showNearestByCoords(_mapPendingLat, _mapPendingLng);
+        return;
+    }
+    if (_mapTargetPrefix) {
+        document.getElementById(`${_mapTargetPrefix}_lat`).value = _mapPendingLat.toFixed(6);
+        document.getElementById(`${_mapTargetPrefix}_lng`).value = _mapPendingLng.toFixed(6);
+        document.getElementById(`${_mapTargetPrefix}_addr`).value = document.getElementById('mapModalAddress').value.trim();
+        updateLocationSummaryUI(_mapTargetPrefix);
+    }
+    closeMapModal();
+}
+
+function renderLocationPickerWidget(prefix, addr, lat, lng) {
+    const hasLoc = addr || (lat && lng);
+    return `
+    <div class="form-group">
+        <label>${esc(t('locationLabel'))}</label>
+        <input type="hidden" id="${prefix}_addr" value="${esc(addr || '')}">
+        <input type="hidden" id="${prefix}_lat" value="${esc(lat || '')}">
+        <input type="hidden" id="${prefix}_lng" value="${esc(lng || '')}">
+        <div class="location-picker-box">
+            <div id="${prefix}_loc_display">
+                ${hasLoc
+                    ? `<strong>📍 ${esc(addr || t('locationLabel'))}</strong>${lat && lng ? `<div class="muted" style="font-size:0.82rem;">GPS: ${esc(lat)}, ${esc(lng)}</div>` : ''}`
+                    : `<span class="muted">${esc(t('locationNotSet'))}</span>`
+                }
+            </div>
+            <div class="location-actions">
+                <button type="button" class="btn btn-sm" onclick="detectGeoFor('${prefix}')">${esc(t('enableGpsBtn'))}</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openLocationMapModal('${prefix}')">${esc(t('openMapBtn'))}</button>
+            </div>
+        </div>
+    </div>`;
+}
+
+// --- App Initialization ---
 async function initApp() {
     document.getElementById('footerYear').textContent = new Date().getFullYear();
+    applyStaticTranslations();
 
-    // Ensure initial settings & default admin exist
     let settings = await dbGet('settings');
     if (!settings) {
         settings = {
@@ -102,7 +659,8 @@ function applySettings() {
     document.body.className = `theme-${siteSettings.theme || 'default'}`;
     const title = siteSettings.site_title || 'BARBER PRO';
     document.title = title;
-    document.getElementById('navBrand').textContent = title;
+    const brandText = document.getElementById('brandText');
+    if (brandText) brandText.textContent = title;
     document.getElementById('footerTitle').textContent = title;
 
     const banner = document.getElementById('siteBanner');
@@ -117,22 +675,22 @@ function applySettings() {
 function renderNav() {
     const nav = document.getElementById('navLinks');
     if (!currentUser) {
-        nav.innerHTML = `<a href="#home" class="btn btn-sm">Вход</a>`;
+        nav.innerHTML = `<a href="#home" class="btn btn-sm">${esc(t('loginBtn'))}</a>`;
         return;
     }
-    let links = `<span class="muted">${esc(currentUser.name || currentUser.username)} (${esc(currentUser.role)})</span>`;
+    let links = `<span class="muted">${esc(currentUser.name || currentUser.username)}</span>`;
     if (currentUser.role === 'client') {
-        links += `<a href="#client" class="btn btn-sm btn-outline">Поиск барберов</a>`;
+        links += `<a href="#client" class="btn btn-sm btn-outline">${esc(t('searchBarbersNav'))}</a>`;
     } else if (currentUser.role === 'barber') {
-        links += `<a href="#barber_panel" class="btn btn-sm btn-outline">Кабинет барбера</a>`;
-        links += `<a href="#barber/${encodeURIComponent(currentUser.id)}" class="btn btn-sm btn-outline">Мой профиль</a>`;
+        links += `<a href="#barber_panel" class="btn btn-sm btn-outline">${esc(t('barberPanelNav'))}</a>`;
+        links += `<a href="#barber/${encodeURIComponent(currentUser.id)}" class="btn btn-sm btn-outline">${esc(t('myProfileNav'))}</a>`;
     } else if (currentUser.role === 'establishment') {
-        links += `<a href="#est_panel" class="btn btn-sm btn-outline">Кабинет заведения</a>`;
-        links += `<a href="#est/${encodeURIComponent(currentUser.id)}" class="btn btn-sm btn-outline">Страница заведения</a>`;
+        links += `<a href="#est_panel" class="btn btn-sm btn-outline">${esc(t('estPanelNav'))}</a>`;
+        links += `<a href="#est/${encodeURIComponent(currentUser.id)}" class="btn btn-sm btn-outline">${esc(t('estPageNav'))}</a>`;
     } else if (currentUser.role === 'admin') {
-        links += `<a href="#admin" class="btn btn-sm btn-outline">Админ-панель</a>`;
+        links += `<a href="#admin" class="btn btn-sm btn-outline">${esc(t('adminPanelNav'))}</a>`;
     }
-    links += `<button class="btn btn-sm btn-danger" onclick="logout()">Выйти</button>`;
+    links += `<button class="btn btn-sm btn-danger" onclick="logout()">${esc(t('logoutBtn'))}</button>`;
     nav.innerHTML = links;
 }
 
@@ -162,74 +720,105 @@ async function handleRoute() {
     renderLogin();
 }
 
-// --- PAGE 2: LOGIN ---
+// --- PAGE: LOGIN & REGISTRATION ---
 function renderLogin() {
     document.getElementById('app').innerHTML = `
-    <div class="card" style="max-width:680px; margin:20px auto;">
-        <h1>Добро пожаловать</h1>
-        <p class="muted" style="margin-bottom:18px;">Выберите, как вы хотите войти в систему:</p>
+    <div class="hero-showcase">
+        <div>
+            <span class="badge badge-warning" style="margin-bottom:8px;">${esc(t('heroBadge'))}</span>
+            <h1 style="margin-bottom:8px;">${esc(t('heroTitle'))}</h1>
+            <p class="muted">${esc(t('heroSub'))}</p>
+        </div>
+        <div class="hero-gallery">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=400&q=75" alt="Barber 1" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=75" alt="Barber 2" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=400&q=75" alt="Barber 3" onerror="this.style.display='none'">
+        </div>
+    </div>
+
+    <div class="card" style="max-width:540px; margin:10px auto;">
+        <h1>${esc(t('welcomeTitle'))}</h1>
+        <p class="muted" style="margin-bottom:16px;">${esc(t('welcomeSub'))}</p>
         <div class="tabs">
-            <button type="button" class="tab-btn active" onclick="switchLoginTab('client', this)">Войти как клиент</button>
-            <button type="button" class="tab-btn" onclick="switchLoginTab('barber', this)">Войти как барбер</button>
-            <button type="button" class="tab-btn" onclick="switchLoginTab('establishment', this)">Войти как заведение</button>
-            <button type="button" class="tab-btn" onclick="switchLoginTab('admin', this)">Войти как админ</button>
+            <button type="button" class="tab-btn active" onclick="switchLoginTab('client', this)">${esc(t('tabClient'))}</button>
+            <button type="button" class="tab-btn" onclick="switchLoginTab('barber', this)">${esc(t('tabBarber'))}</button>
+            <button type="button" class="tab-btn" onclick="switchLoginTab('establishment', this)">${esc(t('tabEst'))}</button>
+            <button type="button" class="tab-btn" onclick="switchLoginTab('admin', this)">${esc(t('tabAdmin'))}</button>
         </div>
 
         <div id="ltab-client" class="ltab">
-            <div style="margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--border);">
-                <h3>Быстрый вход</h3>
-                <p class="muted" style="margin-bottom:10px;">Ищите барберов по нику или заведения без регистрации.</p>
-                <button class="btn btn-outline" onclick="loginAnon()">Войти анонимно</button>
-            </div>
-            <div class="grid-2">
-                <div>
-                    <h3>Вход для клиента</h3>
-                    <form onsubmit="handleLogin(event, 'client')">
-                        <div class="form-group"><label>Логин</label><input type="text" id="l_client_u" required></div>
-                        <div class="form-group"><label>Пароль</label><input type="password" id="l_client_p" required></div>
-                        <button type="submit" class="btn">Войти</button>
-                    </form>
+            <button type="button" class="btn btn-outline btn-block" onclick="loginAnon()">🕶️ ${esc(t('anonBtn'))}</button>
+            <div class="auth-divider">${esc(t('orText'))}</div>
+
+            <div id="clientLoginBox">
+                <h3>${esc(t('clientLoginTitle'))}</h3>
+                <form onsubmit="handleLogin(event, 'client')">
+                    <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="l_client_u" required></div>
+                    <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="l_client_p" required></div>
+                    <button type="submit" class="btn btn-block">${esc(t('signInBtn'))}</button>
+                </form>
+                <div class="auth-switch-footer">
+                    <span class="muted">${esc(t('noAccountText'))}</span>
+                    <a href="javascript:void(0)" onclick="toggleClientAuthMode('register')" style="font-weight:700; margin-left:6px;">${esc(t('createAccountLink'))}</a>
                 </div>
-                <div>
-                    <h3>Регистрация клиента</h3>
-                    <form onsubmit="handleRegisterClient(event)">
-                        <div class="form-group"><label>Ваше имя</label><input type="text" id="reg_name" required></div>
-                        <div class="form-group"><label>Телефон</label><input type="tel" id="reg_phone" placeholder="+998..."></div>
-                        <div class="form-group"><label>Логин</label><input type="text" id="reg_u" required></div>
-                        <div class="form-group"><label>Пароль</label><input type="password" id="reg_p" required></div>
-                        <button type="submit" class="btn">Зарегистрироваться</button>
-                    </form>
+            </div>
+
+            <div id="clientRegisterBox" style="display:none;">
+                <h3>${esc(t('registerTitle'))}</h3>
+                <form onsubmit="handleRegisterClient(event)">
+                    <div class="form-group"><label>${esc(t('yourNameLabel'))}</label><input type="text" id="reg_name" required></div>
+                    <div class="form-group"><label>${esc(t('phoneLabel'))}</label><input type="tel" id="reg_phone" placeholder="+998..."></div>
+                    <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="reg_u" required></div>
+                    <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="reg_p" required></div>
+                    <button type="submit" class="btn btn-block">${esc(t('registerBtn'))}</button>
+                </form>
+                <div class="auth-switch-footer">
+                    <span class="muted">${esc(t('hasAccountText'))}</span>
+                    <a href="javascript:void(0)" onclick="toggleClientAuthMode('login')" style="font-weight:700; margin-left:6px;">${esc(t('backToLoginLink'))}</a>
                 </div>
             </div>
         </div>
 
         <div id="ltab-barber" class="ltab" style="display:none;">
-            <h3>Вход для парикмахера / барбера</h3>
+            <h3>${esc(t('barberLoginTitle'))}</h3>
             <form onsubmit="handleLogin(event, 'barber')">
-                <div class="form-group"><label>Логин</label><input type="text" id="l_barber_u" required></div>
-                <div class="form-group"><label>Пароль</label><input type="password" id="l_barber_p" required></div>
-                <button type="submit" class="btn">Войти как барбер</button>
+                <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="l_barber_u" required></div>
+                <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="l_barber_p" required></div>
+                <button type="submit" class="btn btn-block">${esc(t('signInBtn'))}</button>
             </form>
         </div>
 
         <div id="ltab-establishment" class="ltab" style="display:none;">
-            <h3>Вход для заведения</h3>
+            <h3>${esc(t('estLoginTitle'))}</h3>
             <form onsubmit="handleLogin(event, 'establishment')">
-                <div class="form-group"><label>Логин</label><input type="text" id="l_establishment_u" required></div>
-                <div class="form-group"><label>Пароль</label><input type="password" id="l_establishment_p" required></div>
-                <button type="submit" class="btn">Войти как заведение</button>
+                <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="l_establishment_u" required></div>
+                <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="l_establishment_p" required></div>
+                <button type="submit" class="btn btn-block">${esc(t('signInBtn'))}</button>
             </form>
         </div>
 
         <div id="ltab-admin" class="ltab" style="display:none;">
-            <h3>Вход для администратора</h3>
+            <h3>${esc(t('adminLoginTitle'))}</h3>
             <form onsubmit="handleLogin(event, 'admin')">
-                <div class="form-group"><label>Логин</label><input type="text" id="l_admin_u" required></div>
-                <div class="form-group"><label>Пароль</label><input type="password" id="l_admin_p" required></div>
-                <button type="submit" class="btn">Войти как админ</button>
+                <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="l_admin_u" required></div>
+                <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="l_admin_p" required></div>
+                <button type="submit" class="btn btn-block">${esc(t('signInBtn'))}</button>
             </form>
         </div>
     </div>`;
+}
+
+function toggleClientAuthMode(mode) {
+    const loginBox = document.getElementById('clientLoginBox');
+    const regBox = document.getElementById('clientRegisterBox');
+    if (!loginBox || !regBox) return;
+    if (mode === 'register') {
+        loginBox.style.display = 'none';
+        regBox.style.display = 'block';
+    } else {
+        regBox.style.display = 'none';
+        loginBox.style.display = 'block';
+    }
 }
 
 function switchLoginTab(role, btn) {
@@ -240,7 +829,7 @@ function switchLoginTab(role, btn) {
 }
 
 function loginAnon() {
-    saveUser({ id: 'anon_' + Date.now(), username: 'Гость', name: 'Анонимный клиент', role: 'client', anonymous: true });
+    saveUser({ id: 'anon_' + Date.now(), username: 'Гость', name: 'Гость', role: 'client', anonymous: true });
     navigate('client');
 }
 
@@ -286,7 +875,7 @@ async function handleLogin(e, role) {
     navigate(map[role]);
 }
 
-// --- PAGE 5: CLIENT ---
+// --- PAGE: CLIENT ---
 async function renderClientPage() {
     if (!currentUser || currentUser.role !== 'client') return navigate('home');
     const isAnon = !!currentUser.anonymous;
@@ -302,23 +891,16 @@ async function renderClientPage() {
             .filter(Boolean)
             .map(b => `
                 <div class="card" style="margin:0;">
-                    <h3>${esc((b.first_name || '') + ' ' + (b.last_name || '') || b.username)}</h3>
-                    <p class="muted">Локация: ${esc(b.address || 'Не указана')}</p>
-                    <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:10px;">Открыть профиль</a>
+                    <h3>${esc(((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username)}</h3>
+                    <p class="muted">${esc(b.address || t('locationNotSet'))}</p>
+                    <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:10px;">${esc(t('openProfileBtn'))}</a>
                 </div>
             `).join('');
 
         recentHtml = `
         <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-                <div><h2>Найти барбера поблизости</h2><p class="muted">Покажем 5 самых близких к вам барберов.</p></div>
-                <button type="button" class="btn" onclick="findNearestBarbers()">Найти барбера поблизости</button>
-            </div>
-            <div id="nearestResults" class="grid" style="margin-top:16px; display:none;"></div>
-        </div>
-        <div class="card">
-            <h2>Ваши последние барберы</h2>
-            ${recentCards ? `<div class="grid">${recentCards}</div>` : `<p class="muted">Вы ещё не записывались к барберам.</p>`}
+            <h2>${esc(t('recentBarbersTitle'))}</h2>
+            ${recentCards ? `<div class="grid">${recentCards}</div>` : `<p class="muted">${esc(t('noRecentBarbers'))}</p>`}
         </div>`;
     }
 
@@ -326,16 +908,26 @@ async function renderClientPage() {
     window._allEstsCache = ests;
 
     document.getElementById('app').innerHTML = `
-        <h1>Личный кабинет клиента</h1>
+        <h1>${esc(t('clientDashboard'))}</h1>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div><h2>${esc(t('nearbyTitle'))}</h2><p class="muted">${esc(t('nearbySub'))}</p></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" onclick="findNearestBarbers()">${esc(t('enableGpsBtn'))}</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="openLocationMapModal('client_nearest')">${esc(t('openMapBtn'))}</button>
+                </div>
+            </div>
+            <div id="nearestResults" class="grid" style="margin-top:16px; display:none;"></div>
+        </div>
         ${recentHtml}
         <div class="card">
-            <h2>Поиск барберов и заведений</h2>
+            <h2>${esc(t('searchTitle'))}</h2>
             <div style="display:flex; gap:10px; margin-bottom:18px;">
-                <input type="text" id="searchQuery" placeholder="Введите ник барбера или название заведения..." oninput="filterClientSearch()">
+                <input type="text" id="searchQuery" placeholder="${esc(t('searchPlaceholder'))}" oninput="filterClientSearch()">
             </div>
-            <h3>Барберы</h3>
+            <h3>${esc(t('barbersHeading'))}</h3>
             <div id="barbersList" class="grid" style="margin-bottom:20px;"></div>
-            <h3>Заведения</h3>
+            <h3>${esc(t('estsHeading'))}</h3>
             <div id="estsList" class="grid"></div>
         </div>
     `;
@@ -354,21 +946,26 @@ function filterClientSearch() {
     document.getElementById('barbersList').innerHTML = barbers.length
         ? barbers.map(b => `
             <div class="card" style="margin:0;">
-                <h3>${esc((b.first_name || '') + ' ' + (b.last_name || '') || b.username)}</h3>
-                <p class="muted">@${esc(b.username || b.id)}</p>
-                <p class="muted">${esc(b.address || 'Локация не указана')}</p>
-                <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:10px;">Записаться</a>
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+                    ${b.avatar ? `<img src="${esc(b.avatar)}" class="avatar-preview" style="width:48px; height:48px;" alt="">` : ''}
+                    <div>
+                        <h3 style="margin-bottom:2px;">${esc(((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username)}</h3>
+                        <p class="muted">@${esc(b.username || b.id)}</p>
+                    </div>
+                </div>
+                <p class="muted">📍 ${esc(b.address || t('locationNotSet'))}</p>
+                <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:10px;">${esc(t('bookBtn'))}</a>
             </div>`).join('')
-        : `<p class="muted">Барберы не найдены.</p>`;
+        : `<p class="muted">${esc(t('noBarbersFound'))}</p>`;
 
     document.getElementById('estsList').innerHTML = ests.length
         ? ests.map(e => `
             <div class="card" style="margin:0;">
                 <h3>${esc(e.name || e.username)}</h3>
-                <p class="muted">${esc(e.address || 'Адрес не указан')}</p>
-                <a href="#est/${encodeURIComponent(e.id)}" class="btn btn-sm btn-outline" style="margin-top:10px;">Открыть заведение</a>
+                <p class="muted">📍 ${esc(e.address || t('locationNotSet'))}</p>
+                <a href="#est/${encodeURIComponent(e.id)}" class="btn btn-sm btn-outline" style="margin-top:10px;">${esc(t('openEstBtn'))}</a>
             </div>`).join('')
-        : `<p class="muted">Заведения не найдены.</p>`;
+        : `<p class="muted">${esc(t('noEstsFound'))}</p>`;
 }
 
 function haversine(lat1, lon1, lat2, lon2) {
@@ -377,31 +974,35 @@ function haversine(lat1, lon1, lat2, lon2) {
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+function showNearestByCoords(uLat, uLng) {
+    const sorted = (window._allBarbersCache || [])
+        .filter(b => b.lat && b.lng)
+        .map(b => ({ ...b, dist: haversine(uLat, uLng, Number(b.lat), Number(b.lng)) }))
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 5);
+
+    const box = document.getElementById('nearestResults');
+    if (!box) return;
+    box.style.display = 'grid';
+    box.innerHTML = sorted.length
+        ? sorted.map(b => `
+            <div class="card" style="margin:0;">
+                <h3>${esc(((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username)}</h3>
+                <p class="muted">${esc(b.address || t('locationNotSet'))}</p>
+                <p style="color:var(--accent); font-weight:700;">~ ${b.dist.toFixed(1)} км</p>
+                <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:8px;">${esc(t('openProfileBtn'))}</a>
+            </div>`).join('')
+        : `<p class="muted">${esc(t('noBarbersFound'))}</p>`;
+}
+
 function findNearestBarbers() {
     if (!navigator.geolocation) return alert('Геолокация не поддерживается.');
     navigator.geolocation.getCurrentPosition(pos => {
-        const uLat = pos.coords.latitude, uLng = pos.coords.longitude;
-        const sorted = (window._allBarbersCache || [])
-            .filter(b => b.lat && b.lng)
-            .map(b => ({ ...b, dist: haversine(uLat, uLng, Number(b.lat), Number(b.lng)) }))
-            .sort((a, b) => a.dist - b.dist)
-            .slice(0, 5);
-
-        const box = document.getElementById('nearestResults');
-        box.style.display = 'grid';
-        box.innerHTML = sorted.length
-            ? sorted.map(b => `
-                <div class="card" style="margin:0;">
-                    <h3>${esc((b.first_name || '') + ' ' + (b.last_name || '') || b.username)}</h3>
-                    <p class="muted">${esc(b.address || 'Локация не указана')}</p>
-                    <p style="color:var(--accent); font-weight:600;">~ ${b.dist.toFixed(1)} км</p>
-                    <a href="#barber/${encodeURIComponent(b.id)}" class="btn btn-sm" style="margin-top:8px;">Открыть профиль</a>
-                </div>`).join('')
-            : `<p class="muted">Нет барберов с указанной геолокацией.</p>`;
+        showNearestByCoords(pos.coords.latitude, pos.coords.longitude);
     }, () => alert('Разрешите доступ к геолокации.'));
 }
 
-// --- PAGE 1: BARBER PUBLIC PROFILE ---
+// --- PAGE: BARBER PUBLIC PROFILE ---
 async function renderBarberProfile(barberId) {
     const b = await dbGet(`users/barbers/${barberId}`);
     if (!b) return flash('error', 'Барбер не найден.');
@@ -409,7 +1010,11 @@ async function renderBarberProfile(barberId) {
     window._currentBarberSlots = b.time_slots || [];
     const fullName = ((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username;
     const diplomasHtml = (!b.hide_diplomas && (b.diplomas || []).length)
-        ? `<div class="card"><h2>Дипломы и сертификаты</h2><ul style="padding-left:20px;">${b.diplomas.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>`
+        ? `<div class="card"><h2>${esc(t('diplomasTitle'))}</h2><ul style="padding-left:20px;">${b.diplomas.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>`
+        : '';
+
+    const workPhotosHtml = (b.photos || []).length
+        ? `<div class="card"><h2>${esc(t('workPhotosLabel'))}</h2><div class="photo-grid">${b.photos.map(u => `<img src="${esc(u)}" alt="">`).join('')}</div></div>`
         : '';
 
     const servicesHtml = (b.services || []).length
@@ -418,27 +1023,35 @@ async function renderBarberProfile(barberId) {
                 <div><strong>${esc(s.name)}</strong></div>
                 <div style="display:flex; align-items:center; gap:14px;">
                     <span style="color:var(--accent); font-weight:700;">${esc(s.price)}</span>
-                    <button class="btn btn-sm" onclick="openBookingModal('${esc(barberId)}', '${esc(s.name)}', '${esc(s.price)}')">Записаться</button>
+                    <button class="btn btn-sm" onclick="openBookingModal('${esc(barberId)}', '${esc(s.name)}', '${esc(s.price)}')">${esc(t('bookBtn'))}</button>
                 </div>
             </div>`).join('')
-        : `<p class="muted">Барбер пока не добавил услуги.</p>`;
+        : `<p class="muted">${esc(t('noServicesYet'))}</p>`;
+
+    const mapBtn = (b.lat && b.lng)
+        ? `<button type="button" class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="openLocationMapModal(null, ${Number(b.lat)}, ${Number(b.lng)}, '${esc(b.address || '')}')">${esc(t('showOnMapBtn'))}</button>`
+        : '';
 
     document.getElementById('app').innerHTML = `
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-                <div><h1>${esc(fullName)}</h1><p class="muted">@${esc(b.username || barberId)}</p></div>
+                <div style="display:flex; align-items:center; gap:14px;">
+                    ${b.avatar ? `<img src="${esc(b.avatar)}" class="avatar-preview" alt="">` : ''}
+                    <div><h1>${esc(fullName)}</h1><p class="muted">@${esc(b.username || barberId)}</p></div>
+                </div>
                 <div>
-                    ${b.on_duty ? '<span class="badge badge-success">На работе</span>' : '<span class="badge badge-danger">Не на работе</span>'}
-                    ${b.is_busy ? '<span class="badge badge-warning">Занят</span>' : '<span class="badge badge-success">Свободен</span>'}
+                    ${b.on_duty ? `<span class="badge badge-success">${esc(t('onDuty'))}</span>` : `<span class="badge badge-danger">${esc(t('offDuty'))}</span>`}
+                    ${b.is_busy ? `<span class="badge badge-warning">${esc(t('busy'))}</span>` : `<span class="badge badge-success">${esc(t('free'))}</span>`}
                 </div>
             </div>
             <div class="grid-2" style="margin-top:16px;">
-                <div><p><strong>Возраст:</strong> ${esc(b.age || 'Не указан')}</p><p><strong>Стаж:</strong> ${esc(b.experience || 'Не указан')}</p></div>
-                <div><p><strong>Локация:</strong> ${esc(b.address || 'Не указана')}</p></div>
+                <div><p><strong>${esc(t('ageLabel'))}:</strong> ${esc(b.age || t('notSpecified'))}</p><p><strong>${esc(t('expLabel'))}:</strong> ${esc(b.experience || t('notSpecified'))}</p></div>
+                <div><p><strong>${esc(t('locationLabel'))}:</strong> ${esc(b.address || t('locationNotSet'))}</p>${mapBtn}</div>
             </div>
         </div>
+        ${workPhotosHtml}
         ${diplomasHtml}
-        <div class="card"><h2>Услуги и цены</h2>${servicesHtml}</div>
+        <div class="card"><h2>${esc(t('servicesTitle'))}</h2>${servicesHtml}</div>
     `;
 }
 
@@ -453,10 +1066,10 @@ function openBookingModal(barberId, name, price) {
     const select = document.getElementById('bookTimeSlot');
     const slots = window._currentBarberSlots || [];
     if (slots.length) {
-        select.innerHTML = `<option value="">-- Выберите время --</option>` + slots.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        select.innerHTML = `<option value="">-- --</option>` + slots.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
         document.getElementById('bookSubmitBtn').style.display = 'inline-flex';
     } else {
-        select.innerHTML = `<option value="">Барбер ещё не добавил время</option>`;
+        select.innerHTML = `<option value="">--</option>`;
         document.getElementById('bookSubmitBtn').style.display = 'none';
     }
     document.getElementById('bookingModal').classList.add('open');
@@ -502,7 +1115,10 @@ async function submitBooking(e) {
     flash('success', `Вы успешно записались на «${serviceName}» в ${timeSlot}!`);
 }
 
-// --- PAGE 4: BARBER PANEL ---
+// --- PAGE: BARBER PANEL ---
+window._barberAvatarDraft = '';
+window._barberPhotosDraft = [];
+
 async function renderBarberPanel() {
     if (!currentUser || currentUser.role !== 'barber') return navigate('home');
     const bid = currentUser.id;
@@ -512,71 +1128,147 @@ async function renderBarberPanel() {
     const slots = barber.time_slots || [];
     const myBookings = Object.values(allBookings || {}).filter(x => x.barber_id === bid).reverse();
 
+    window._barberAvatarDraft = barber.avatar || '';
+    window._barberPhotosDraft = Array.isArray(barber.photos) ? [...barber.photos] : [];
+
     document.getElementById('app').innerHTML = `
-        <h1>Кабинет барбера</h1>
+        <h1>${esc(t('barberCabinet'))}</h1>
         <div class="grid-2">
             <div class="card">
-                <h2>Личные данные и геолокация</h2>
+                <h2>${esc(t('personalGeoTitle'))}</h2>
                 <form onsubmit="saveBarberProfile(event)">
-                    <div class="form-group"><label>Имя</label><input type="text" id="bp_fn" value="${esc(barber.first_name || '')}"></div>
-                    <div class="form-group"><label>Фамилия</label><input type="text" id="bp_ln" value="${esc(barber.last_name || '')}"></div>
-                    <div class="grid-2">
-                        <div class="form-group"><label>Возраст</label><input type="text" id="bp_age" value="${esc(barber.age || '')}"></div>
-                        <div class="form-group"><label>Стаж</label><input type="text" id="bp_exp" value="${esc(barber.experience || '')}"></div>
-                    </div>
-                    <div class="form-group"><label>Адрес / ориентир</label><input type="text" id="bp_addr" value="${esc(barber.address || '')}"></div>
-                    <div class="grid-2">
-                        <div class="form-group"><label>Широта (Lat)</label><input type="text" id="bp_lat" value="${esc(barber.lat || '')}"></div>
-                        <div class="form-group"><label>Долгота (Lng)</label><input type="text" id="bp_lng" value="${esc(barber.lng || '')}"></div>
-                    </div>
-                    <button type="button" class="btn btn-sm btn-outline" style="margin-bottom:14px;" onclick="detectBarberGeo()">Определить мою геолокацию</button>
                     <div class="form-group">
-                        <label><input type="checkbox" id="bp_duty" ${barber.on_duty ? 'checked' : ''}> На работе</label>
-                        <label><input type="checkbox" id="bp_busy" ${barber.is_busy ? 'checked' : ''}> Сейчас занят</label>
-                        <label><input type="checkbox" id="bp_hidedip" ${barber.hide_diplomas ? 'checked' : ''}> Скрыть блок дипломов (необязательно)</label>
+                        <label>${esc(t('avatarLabel'))}</label>
+                        <div class="photo-upload-box" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div id="bp_avatar_preview"></div>
+                            <input type="file" id="bp_avatar_file" accept="image/*" onchange="handleBarberAvatarFile(this)" hidden>
+                            <label for="bp_avatar_file" class="btn btn-sm photo-upload-label">${esc(t('choosePhotoBtn'))}</label>
+                            <button type="button" class="btn btn-sm btn-danger" id="bp_avatar_rm" onclick="removeBarberAvatar()" style="display:none;">${esc(t('delBtn'))}</button>
+                        </div>
                     </div>
-                    <div class="form-group"><label>Дипломы (каждый с новой строки)</label><textarea id="bp_dip" rows="3">${esc((barber.diplomas || []).join('\n'))}</textarea></div>
-                    <button type="submit" class="btn">Сохранить профиль</button>
+
+                    <div class="grid-2">
+                        <div class="form-group"><label>${esc(t('firstNameLabel'))}</label><input type="text" id="bp_fn" value="${esc(barber.first_name || '')}"></div>
+                        <div class="form-group"><label>${esc(t('lastNameLabel'))}</label><input type="text" id="bp_ln" value="${esc(barber.last_name || '')}"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group"><label>${esc(t('ageLabel'))}</label><input type="text" id="bp_age" value="${esc(barber.age || '')}"></div>
+                        <div class="form-group"><label>${esc(t('expLabel'))}</label><input type="text" id="bp_exp" value="${esc(barber.experience || '')}"></div>
+                    </div>
+
+                    ${renderLocationPickerWidget('bp', barber.address, barber.lat, barber.lng)}
+
+                    <div class="form-group">
+                        <label>${esc(t('workPhotosLabel'))}</label>
+                        <div class="photo-upload-box">
+                            <input type="file" id="bp_photo_files" accept="image/*" multiple onchange="handleBarberPhotoFiles(this)" hidden>
+                            <label for="bp_photo_files" class="btn btn-sm photo-upload-label">${esc(t('choosePhotosBtn'))}</label>
+                            <div id="bp_photos_preview" class="photo-grid"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><input type="checkbox" id="bp_duty" ${barber.on_duty ? 'checked' : ''}> ${esc(t('onDuty'))}</label>
+                        <label><input type="checkbox" id="bp_busy" ${barber.is_busy ? 'checked' : ''}> ${esc(t('busy'))}</label>
+                        <label><input type="checkbox" id="bp_hidedip" ${barber.hide_diplomas ? 'checked' : ''}> Скрыть блок дипломов</label>
+                    </div>
+                    <div class="form-group"><label>${esc(t('diplomasTitle'))}</label><textarea id="bp_dip" rows="2">${esc((barber.diplomas || []).join('\n'))}</textarea></div>
+                    <button type="submit" class="btn btn-block">${esc(t('saveProfileBtn'))}</button>
                 </form>
             </div>
             <div>
                 <div class="card">
-                    <h2>Услуги и цены</h2>
+                    <h2>${esc(t('servicesTitle'))}</h2>
                     <form onsubmit="addBarberService(event)" style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-                        <input type="text" id="srv_name" placeholder="Название (напр. Детская стрижка)" style="flex:2;" required>
-                        <input type="text" id="srv_price" placeholder="Цена" style="flex:1;" required>
-                        <button type="submit" class="btn btn-sm">Добавить</button>
+                        <input type="text" id="srv_name" placeholder="Стрижка" style="flex:2;" required>
+                        <input type="text" id="srv_price" placeholder="50 000" style="flex:1;" required>
+                        <button type="submit" class="btn btn-sm">${esc(t('addBtn'))}</button>
                     </form>
-                    ${services.map((s, i) => `<div class="service-row"><span>${esc(s.name)} — <strong>${esc(s.price)}</strong></span><button class="btn btn-sm btn-danger" onclick="delBarberService(${i})">Удалить</button></div>`).join('')}
+                    ${services.map((s, i) => `<div class="service-row"><span>${esc(s.name)} — <strong>${esc(s.price)}</strong></span><button class="btn btn-sm btn-danger" onclick="delBarberService(${i})">${esc(t('delBtn'))}</button></div>`).join('')}
                 </div>
                 <div class="card">
-                    <h2>Время стрижки (слоты)</h2>
+                    <h2>${esc(t('slotLabel'))}</h2>
                     <form onsubmit="addBarberSlot(event)" style="display:flex; gap:8px; margin-bottom:14px;">
-                        <input type="text" id="slot_val" placeholder="Напр. 14:00" required>
-                        <button type="submit" class="btn btn-sm">Добавить</button>
+                        <input type="text" id="slot_val" placeholder="14:00" required>
+                        <button type="submit" class="btn btn-sm">${esc(t('addBtn'))}</button>
                     </form>
-                    ${slots.map((s, i) => `<div class="service-row"><span>${esc(s)}</span><button class="btn btn-sm btn-danger" onclick="delBarberSlot(${i})">Удалить</button></div>`).join('')}
+                    ${slots.map((s, i) => `<div class="service-row"><span>${esc(s)}</span><button class="btn btn-sm btn-danger" onclick="delBarberSlot(${i})">${esc(t('delBtn'))}</button></div>`).join('')}
                 </div>
             </div>
         </div>
         <div class="card">
-            <h2>Записи клиентов</h2>
+            <h2>${esc(t('bookingsTitle'))}</h2>
             ${myBookings.length ? myBookings.map(bk => `
                 <div class="service-row">
                     <div><strong>${esc(bk.client_name)}</strong> (${esc(bk.client_phone)}) — ${esc(bk.service_name)} (${esc(bk.time_slot)})
-                    ${bk.comment ? `<div class="muted">Комментарий: ${esc(bk.comment)}</div>` : ''}</div>
+                    ${bk.comment ? `<div class="muted">${esc(bk.comment)}</div>` : ''}</div>
                     <span class="badge badge-success">${esc(bk.created_at || '')}</span>
-                </div>`).join('') : '<p class="muted">Пока нет записей.</p>'}
+                </div>`).join('') : `<p class="muted">${esc(t('noBookings'))}</p>`}
         </div>
     `;
+
+    renderBarberAvatarPreview();
+    renderBarberPhotosPreview();
 }
 
-function detectBarberGeo() {
-    if (!navigator.geolocation) return alert('Геолокация не поддерживается.');
-    navigator.geolocation.getCurrentPosition(pos => {
-        document.getElementById('bp_lat').value = pos.coords.latitude.toFixed(6);
-        document.getElementById('bp_lng').value = pos.coords.longitude.toFixed(6);
-    }, () => alert('Не удалось получить геолокацию.'));
+function renderBarberAvatarPreview() {
+    const box = document.getElementById('bp_avatar_preview');
+    const rmBtn = document.getElementById('bp_avatar_rm');
+    if (!box) return;
+    if (window._barberAvatarDraft) {
+        box.innerHTML = `<img src="${esc(window._barberAvatarDraft)}" class="avatar-preview" alt="">`;
+        if (rmBtn) rmBtn.style.display = 'inline-flex';
+    } else {
+        box.innerHTML = '';
+        if (rmBtn) rmBtn.style.display = 'none';
+    }
+}
+
+async function handleBarberAvatarFile(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+        window._barberAvatarDraft = await compressImageFile(file, 500, 0.8);
+        renderBarberAvatarPreview();
+    } catch {
+        flash('error', 'Не удалось обработать изображение.');
+    }
+    input.value = '';
+}
+
+function removeBarberAvatar() {
+    window._barberAvatarDraft = '';
+    renderBarberAvatarPreview();
+}
+
+function renderBarberPhotosPreview() {
+    const box = document.getElementById('bp_photos_preview');
+    if (!box) return;
+    box.innerHTML = (window._barberPhotosDraft || []).map((src, idx) => `
+        <div class="photo-preview-item">
+            <img src="${esc(src)}" alt="">
+            <button type="button" class="photo-remove-btn" onclick="removeBarberPhoto(${idx})">✕</button>
+        </div>
+    `).join('');
+}
+
+async function handleBarberPhotoFiles(input) {
+    const files = Array.from(input.files || []);
+    for (const file of files) {
+        try {
+            const dataUrl = await compressImageFile(file, 900, 0.78);
+            window._barberPhotosDraft.push(dataUrl);
+        } catch {
+            // skip invalid file
+        }
+    }
+    renderBarberPhotosPreview();
+    input.value = '';
+}
+
+function removeBarberPhoto(idx) {
+    window._barberPhotosDraft.splice(idx, 1);
+    renderBarberPhotosPreview();
 }
 
 async function saveBarberProfile(e) {
@@ -590,6 +1282,8 @@ async function saveBarberProfile(e) {
         address: document.getElementById('bp_addr').value.trim(),
         lat: parseFloat(document.getElementById('bp_lat').value) || 0,
         lng: parseFloat(document.getElementById('bp_lng').value) || 0,
+        avatar: window._barberAvatarDraft || '',
+        photos: window._barberPhotosDraft || [],
         on_duty: document.getElementById('bp_duty').checked,
         is_busy: document.getElementById('bp_busy').checked,
         hide_diplomas: document.getElementById('bp_hidedip').checked,
@@ -629,86 +1323,133 @@ async function delBarberSlot(idx) {
     renderBarberPanel();
 }
 
-// --- PAGE 6: ESTABLISHMENT ---
+// --- PAGE: ESTABLISHMENT ---
 async function renderEstablishmentPublic(estId) {
     const [est, allBarbers] = await Promise.all([dbGet(`users/establishments/${estId}`), dbGet('users/barbers')]);
     if (!est) return flash('error', 'Заведение не найдено.');
 
     const photosHtml = (est.photos || []).length
-        ? `<div class="card"><h2>Фотографии</h2><div class="photo-grid">${est.photos.map(u => `<img src="${esc(u)}">`).join('')}</div></div>` : '';
+        ? `<div class="card"><h2>Фотографии</h2><div class="photo-grid">${est.photos.map(u => `<img src="${esc(u)}" alt="">`).join('')}</div></div>` : '';
 
     const barberCards = (est.barbers || []).map(bid => {
         const b = (allBarbers || {})[bid];
         if (!b) return '';
         return `
         <div class="card" style="margin:0;">
-            <h3>${esc((b.first_name || '') + ' ' + (b.last_name || '') || b.username)}</h3>
+            <h3>${esc(((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username)}</h3>
             <div style="margin:8px 0;">
-                ${b.on_duty ? '<span class="badge badge-success">На работе</span>' : '<span class="badge badge-danger">Не на работе</span>'}
-                ${b.is_busy ? '<span class="badge badge-warning">Занят</span>' : '<span class="badge badge-success">Свободен</span>'}
+                ${b.on_duty ? `<span class="badge badge-success">${esc(t('onDuty'))}</span>` : `<span class="badge badge-danger">${esc(t('offDuty'))}</span>`}
+                ${b.is_busy ? `<span class="badge badge-warning">${esc(t('busy'))}</span>` : `<span class="badge badge-success">${esc(t('free'))}</span>`}
             </div>
-            <a href="#barber/${encodeURIComponent(bid)}" class="btn btn-sm" style="margin-top:8px;">Перейти к барберу</a>
+            <a href="#barber/${encodeURIComponent(bid)}" class="btn btn-sm" style="margin-top:8px;">${esc(t('openProfileBtn'))}</a>
         </div>`;
     }).join('');
+
+    const mapBtn = (est.lat && est.lng)
+        ? `<button type="button" class="btn btn-sm btn-outline" style="margin-top:10px;" onclick="openLocationMapModal(null, ${Number(est.lat)}, ${Number(est.lng)}, '${esc(est.address || '')}')">${esc(t('showOnMapBtn'))}</button>`
+        : '';
 
     document.getElementById('app').innerHTML = `
         <div class="card">
             <h1>${esc(est.name || est.username)}</h1>
-            <p class="muted">${esc(est.address || 'Адрес не указан')}</p>
+            <p class="muted">📍 ${esc(est.address || t('locationNotSet'))}</p>
             ${est.description ? `<p style="margin-top:10px;">${esc(est.description)}</p>` : ''}
+            ${mapBtn}
         </div>
         ${photosHtml}
-        <div class="card"><h2>Барберы заведения</h2>${barberCards ? `<div class="grid">${barberCards}</div>` : '<p class="muted">Нет барберов.</p>'}</div>
+        <div class="card"><h2>${esc(t('estBarbersTitle'))}</h2>${barberCards ? `<div class="grid">${barberCards}</div>` : `<p class="muted">${esc(t('noBarbersFound'))}</p>`}</div>
     `;
 }
+
+window._estPhotosDraft = [];
 
 async function renderEstablishmentPanel() {
     if (!currentUser || currentUser.role !== 'establishment') return navigate('home');
     const [est, allBarbers] = await Promise.all([dbGet(`users/establishments/${currentUser.id}`), dbGet('users/barbers')]);
     const e = est || {};
     const estBarbers = e.barbers || [];
+    window._estPhotosDraft = Array.isArray(e.photos) ? [...e.photos] : [];
 
     document.getElementById('app').innerHTML = `
-        <h1>Кабинет заведения</h1>
+        <h1>${esc(t('estCabinet'))}</h1>
         <div class="grid-2">
             <div class="card">
-                <h2>Данные и фото заведения</h2>
+                <h2>${esc(t('estDataTitle'))}</h2>
                 <form onsubmit="saveEstPanel(event)">
-                    <div class="form-group"><label>Название</label><input type="text" id="ep_name" value="${esc(e.name || '')}" required></div>
-                    <div class="form-group"><label>Адрес</label><input type="text" id="ep_addr" value="${esc(e.address || '')}"></div>
-                    <div class="form-group"><label>Описание</label><textarea id="ep_desc" rows="2">${esc(e.description || '')}</textarea></div>
-                    <div class="form-group"><label>Максимум барберов</label><input type="number" id="ep_max" min="1" value="${esc(e.max_barbers || 5)}"></div>
-                    <div class="form-group"><label>Ссылки на фото (каждая с новой строки)</label><textarea id="ep_photos" rows="3">${esc((e.photos || []).join('\n'))}</textarea></div>
-                    <button type="submit" class="btn">Сохранить</button>
+                    <div class="form-group"><label>${esc(t('estNameLabel'))}</label><input type="text" id="ep_name" value="${esc(e.name || '')}" required></div>
+                    ${renderLocationPickerWidget('ep', e.address, e.lat, e.lng)}
+                    <div class="form-group"><label>${esc(t('estDescLabel'))}</label><textarea id="ep_desc" rows="2">${esc(e.description || '')}</textarea></div>
+                    <div class="form-group"><label>${esc(t('estMaxLabel'))}</label><input type="number" id="ep_max" min="1" value="${esc(e.max_barbers || 5)}"></div>
+                    <div class="form-group">
+                        <label>${esc(t('estPhotosLabel'))}</label>
+                        <div class="photo-upload-box">
+                            <input type="file" id="ep_photo_files" accept="image/*" multiple onchange="handleEstPhotoFiles(this)" hidden>
+                            <label for="ep_photo_files" class="btn btn-sm photo-upload-label">${esc(t('choosePhotosBtn'))}</label>
+                            <div id="ep_photos_preview" class="photo-grid"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-block">${esc(t('saveBtn'))}</button>
                 </form>
             </div>
             <div class="card">
-                <h2>Барберы заведения (${estBarbers.length} / ${esc(e.max_barbers || 5)})</h2>
+                <h2>${esc(t('estBarbersTitle'))} (${estBarbers.length} / ${esc(e.max_barbers || 5)})</h2>
                 <form onsubmit="addEstBarber(event)" style="display:flex; gap:8px; margin-bottom:16px;">
                     <select id="ep_bid" required>
-                        <option value="">-- Выберите барбера --</option>
-                        ${Object.entries(allBarbers || {}).map(([bid, b]) => `<option value="${esc(bid)}">${esc((b.first_name || '') + ' ' + (b.last_name || '') || b.username)} (@${esc(b.username)})</option>`).join('')}
+                        <option value="">-- --</option>
+                        ${Object.entries(allBarbers || {}).map(([bid, b]) => `<option value="${esc(bid)}">${esc(((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username)} (@${esc(b.username)})</option>`).join('')}
                     </select>
-                    <button type="submit" class="btn btn-sm">Добавить</button>
+                    <button type="submit" class="btn btn-sm">${esc(t('addBtn'))}</button>
                 </form>
                 ${estBarbers.map(bid => {
                     const b = (allBarbers || {})[bid];
-                    return b ? `<div class="service-row"><span>${esc((b.first_name || '') + ' ' + (b.last_name || '') || b.username)}</span><button class="btn btn-sm btn-danger" onclick="remEstBarber('${esc(bid)}')">Убрать</button></div>` : '';
+                    return b ? `<div class="service-row"><span>${esc(((b.first_name || '') + ' ' + (b.last_name || '')).trim() || b.username)}</span><button class="btn btn-sm btn-danger" onclick="remEstBarber('${esc(bid)}')">${esc(t('delBtn'))}</button></div>` : '';
                 }).join('')}
             </div>
         </div>
     `;
+    renderEstPhotosPreview();
+}
+
+function renderEstPhotosPreview() {
+    const box = document.getElementById('ep_photos_preview');
+    if (!box) return;
+    box.innerHTML = (window._estPhotosDraft || []).map((src, idx) => `
+        <div class="photo-preview-item">
+            <img src="${esc(src)}" alt="">
+            <button type="button" class="photo-remove-btn" onclick="removeEstPhoto(${idx})">✕</button>
+        </div>
+    `).join('');
+}
+
+async function handleEstPhotoFiles(input) {
+    const files = Array.from(input.files || []);
+    for (const file of files) {
+        try {
+            const dataUrl = await compressImageFile(file, 900, 0.78);
+            window._estPhotosDraft.push(dataUrl);
+        } catch {
+            // skip invalid file
+        }
+    }
+    renderEstPhotosPreview();
+    input.value = '';
+}
+
+function removeEstPhoto(idx) {
+    window._estPhotosDraft.splice(idx, 1);
+    renderEstPhotosPreview();
 }
 
 async function saveEstPanel(e) {
     e.preventDefault();
-    const photos = document.getElementById('ep_photos').value.split('\n').map(s => s.trim()).filter(Boolean);
     await dbPatch(`users/establishments/${currentUser.id}`, {
         name: document.getElementById('ep_name').value.trim(),
         address: document.getElementById('ep_addr').value.trim(),
+        lat: parseFloat(document.getElementById('ep_lat').value) || 0,
+        lng: parseFloat(document.getElementById('ep_lng').value) || 0,
         description: document.getElementById('ep_desc').value.trim(),
         max_barbers: Math.max(1, parseInt(document.getElementById('ep_max').value, 10) || 5),
-        photos
+        photos: window._estPhotosDraft || []
     });
     flash('success', 'Данные заведения обновлены.');
 }
@@ -733,49 +1474,49 @@ async function remEstBarber(bid) {
     renderEstablishmentPanel();
 }
 
-// --- PAGE 3: ADMIN ---
+// --- PAGE: ADMIN ---
 async function renderAdminPanel() {
     if (!currentUser || currentUser.role !== 'admin') return navigate('home');
     const [admins, barbers, ests] = await Promise.all([dbGet('users/admins'), dbGet('users/barbers'), dbGet('users/establishments')]);
 
     document.getElementById('app').innerHTML = `
-        <h1>Панель администратора</h1>
+        <h1>${esc(t('adminCabinet'))}</h1>
         <div class="grid-2">
             <div class="card">
-                <h2>Дизайн и праздничные темы</h2>
+                <h2>${esc(t('designThemesTitle'))}</h2>
                 <form onsubmit="saveAdminTheme(event)">
                     <div class="form-group">
-                        <label>Тема оформления</label>
+                        <label>${esc(t('themeLabel'))}</label>
                         <select id="adm_theme">
                             ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${siteSettings.theme === k ? 'selected' : ''}>${v}</option>`).join('')}
                         </select>
                     </div>
-                    <div class="form-group"><label>Название сайта</label><input type="text" id="adm_title" value="${esc(siteSettings.site_title || 'BARBER PRO')}"></div>
-                    <div class="form-group"><label>Праздничный баннер</label><input type="text" id="adm_banner" value="${esc(siteSettings.banner_text || '')}"></div>
-                    <button type="submit" class="btn">Применить дизайн</button>
+                    <div class="form-group"><label>${esc(t('siteTitleLabel'))}</label><input type="text" id="adm_title" value="${esc(siteSettings.site_title || 'BARBER PRO')}"></div>
+                    <div class="form-group"><label>${esc(t('bannerLabel'))}</label><input type="text" id="adm_banner" value="${esc(siteSettings.banner_text || '')}"></div>
+                    <button type="submit" class="btn btn-block">${esc(t('applyDesignBtn'))}</button>
                 </form>
             </div>
             <div class="card">
-                <h2>Регистрация админов, барберов и заведений</h2>
+                <h2>${esc(t('createUsersTitle'))}</h2>
                 <form onsubmit="createAdminUser(event)">
                     <div class="form-group">
-                        <label>Роль</label>
+                        <label>${esc(t('roleLabel'))}</label>
                         <select id="adm_role">
-                            <option value="barber">Барбер (парикмахер)</option>
-                            <option value="establishment">Заведение</option>
-                            <option value="admin">Администратор</option>
+                            <option value="barber">${esc(t('tabBarber'))}</option>
+                            <option value="establishment">${esc(t('tabEst'))}</option>
+                            <option value="admin">${esc(t('tabAdmin'))}</option>
                         </select>
                     </div>
-                    <div class="form-group"><label>Имя / Название</label><input type="text" id="adm_name"></div>
-                    <div class="form-group"><label>Логин</label><input type="text" id="adm_u" required></div>
-                    <div class="form-group"><label>Пароль</label><input type="password" id="adm_p" required></div>
-                    <button type="submit" class="btn">Создать аккаунт</button>
+                    <div class="form-group"><label>${esc(t('yourNameLabel'))}</label><input type="text" id="adm_name"></div>
+                    <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="adm_u" required></div>
+                    <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="adm_p" required></div>
+                    <button type="submit" class="btn btn-block">${esc(t('createAccountBtn'))}</button>
                 </form>
             </div>
         </div>
         <div class="card">
-            <h2>Статистика</h2>
-            <p>Администраторов: <strong>${Object.keys(admins || {}).length}</strong> | Барберов: <strong>${Object.keys(barbers || {}).length}</strong> | Заведений: <strong>${Object.keys(ests || {}).length}</strong></p>
+            <h2>${esc(t('statsTitle'))}</h2>
+            <p>${esc(t('tabAdmin'))}: <strong>${Object.keys(admins || {}).length}</strong> | ${esc(t('tabBarber'))}: <strong>${Object.keys(barbers || {}).length}</strong> | ${esc(t('tabEst'))}: <strong>${Object.keys(ests || {}).length}</strong></p>
         </div>
     `;
 }
