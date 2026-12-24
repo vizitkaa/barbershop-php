@@ -105,8 +105,43 @@
         </div>
     </div>
 
-    <footer>
-        &copy; <span id="footerYear"></span> <span id="footerTitle">BARBER PRO</span> — <span id="footerTagline">Онлайн-запись к барберам</span>
+    <!-- Barber Login Modal (opened from tiny footer button) -->
+    <div id="barberLoginModal" class="modal-backdrop" onclick="if(event.target===this) closeBarberLoginModal()">
+        <div class="modal animated-panel" style="max-width:400px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+                <h2 id="blmTitle" style="margin:0;">Вход для барбера</h2>
+                <button type="button" class="btn btn-sm btn-outline" onclick="closeBarberLoginModal()">✕</button>
+            </div>
+            <p class="muted" id="blmHint" style="margin-bottom:14px;">Введите логин и пароль барбера для входа в кабинет.</p>
+            <div id="blmError" class="alert alert-error" style="display:none; margin-bottom:12px;"></div>
+            <form id="barberLoginModalForm" onsubmit="handleBarberModalLogin(event)">
+                <div class="form-group">
+                    <label id="blmLoginLabel">Логин</label>
+                    <input type="text" id="modal_barber_u" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label id="blmPassLabel">Пароль</label>
+                    <input type="password" id="modal_barber_p" required autocomplete="current-password">
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button type="button" class="btn btn-outline" id="blmCancelBtn" onclick="closeBarberLoginModal()">Отмена</button>
+                    <button type="submit" class="btn" id="blmSubmitBtn">Войти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-compact">
+            <div class="footer-reg-block">
+                <span class="footer-reg-text" id="footerRegText">Для регистрации пишите нам:</span>
+                <div class="footer-socials" id="footerSocials"></div>
+            </div>
+            <div class="footer-meta">
+                <span>&copy; <span id="footerYear"></span> <span id="footerTitle">BARBER PRO</span> — <span id="footerTagline">Онлайн-запись к барберам</span></span>
+                <button type="button" class="footer-barber-btn" id="footerBarberLoginBtn" onclick="openBarberLoginModal()">Войти как барбер</button>
+            </div>
+        </div>
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>

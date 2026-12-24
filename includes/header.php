@@ -31,9 +31,6 @@ $flash = get_flash();
             <?php elseif ($user['role'] === 'barber'): ?>
                 <a href="barber_panel.php" class="btn btn-sm btn-outline">Кабинет барбера</a>
                 <a href="barber_profile.php?id=<?= urlencode($user['id']) ?>" class="btn btn-sm btn-outline">Мой профиль</a>
-            <?php elseif ($user['role'] === 'establishment'): ?>
-                <a href="establishment_panel.php" class="btn btn-sm btn-outline">Кабинет заведения</a>
-                <a href="establishment.php?id=<?= urlencode($user['id']) ?>" class="btn btn-sm btn-outline">Страница заведения</a>
             <?php elseif ($user['role'] === 'admin'): ?>
                 <a href="admin.php" class="btn btn-sm btn-outline">Админ-панель</a>
             <?php endif; ?>
