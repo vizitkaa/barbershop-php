@@ -45,37 +45,49 @@
     </div>
 
     <!-- Booking Modal -->
-    <div id="bookingModal" class="modal-backdrop">
+    <div id="bookingModal" class="modal-backdrop" onclick="if(event.target===this) closeBookingModal()">
         <div class="modal animated-panel">
-            <h2 id="bmTitle">Запись к барберу</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+                <h2 id="bmTitle" style="margin:0;">Запись к барберу</h2>
+                <button type="button" class="btn btn-sm btn-outline" onclick="closeBookingModal()">✕</button>
+            </div>
             <p class="muted" id="modalServiceLabel" style="margin-bottom:14px;"></p>
             <form id="bookingForm" onsubmit="submitBooking(event)">
                 <input type="hidden" id="modalBarberId">
                 <input type="hidden" id="modalServiceName">
                 <input type="hidden" id="modalServicePrice">
+                <input type="hidden" id="modalServiceDuration">
                 <div class="form-group">
                     <label id="bmNameLabel">Ваше имя</label>
-                    <input type="text" id="bookClientName" required>
+                    <input type="text" id="bookClientName" placeholder="Введите ваше имя" required>
                 </div>
                 <div class="form-group">
                     <label id="bmPhoneLabel">Номер телефона</label>
                     <input type="tel" id="bookClientPhone" placeholder="+998..." required>
                 </div>
-                <div class="form-group">
-                    <label id="bmDateLabel">Дата стрижки</label>
-                    <input type="date" id="bookDate" required>
+                <div class="grid-2" style="gap:10px;">
+                    <div class="form-group">
+                        <label id="bmDateLabel">Дата стрижки</label>
+                        <input type="date" id="bookDate" required onchange="refreshBookingAvailability()">
+                    </div>
+                    <div class="form-group">
+                        <label id="bmTimeLabel">Время стрижки</label>
+                        <input type="time" id="bookTimeInput" required oninput="refreshBookingAvailability()" onchange="refreshBookingAvailability()">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label id="bmSlotLabel">Время стрижки (выбрано барбером)</label>
-                    <select id="bookTimeSlot" required></select>
+                <div id="bookPresetSlotsWrap" class="form-group" style="display:none;">
+                    <label id="bmPresetLabel">Или выберите свободное время барбера:</label>
+                    <div id="bookPresetSlots" class="slot-chips"></div>
                 </div>
+                <div id="bookBusyBox" class="busy-times-box" style="display:none;"></div>
+                <div id="bookConflictAlert" class="alert alert-error" style="display:none; margin-bottom:12px;"></div>
                 <div class="form-group">
                     <label id="bmCommentLabel">Комментарий (необязательно)</label>
                     <textarea id="bookComment" rows="2"></textarea>
                 </div>
-                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <div class="modal-actions">
                     <button type="button" class="btn btn-outline" id="bmCancelBtn" onclick="closeBookingModal()">Отмена</button>
-                    <button type="submit" class="btn" id="bookSubmitBtn">Подтвердить запись</button>
+                    <button type="submit" class="btn" id="bookSubmitBtn">Записаться</button>
                 </div>
             </form>
         </div>
@@ -105,7 +117,7 @@
         </div>
     </div>
 
-    <!-- Barber Login Modal (opened from tiny footer button) -->
+    <!-- Barber Login Modal (opened from footer button) -->
     <div id="barberLoginModal" class="modal-backdrop" onclick="if(event.target===this) closeBarberLoginModal()">
         <div class="modal animated-panel" style="max-width:400px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -123,7 +135,7 @@
                     <label id="blmPassLabel">Пароль</label>
                     <input type="password" id="modal_barber_p" required autocomplete="current-password">
                 </div>
-                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <div class="modal-actions">
                     <button type="button" class="btn btn-outline" id="blmCancelBtn" onclick="closeBarberLoginModal()">Отмена</button>
                     <button type="submit" class="btn" id="blmSubmitBtn">Войти</button>
                 </div>
@@ -131,16 +143,55 @@
         </div>
     </div>
 
+    <!-- Admin Login Modal (opened from footer button) -->
+    <div id="adminLoginModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminLoginModal()">
+        <div class="modal animated-panel" style="max-width:400px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+                <h2 id="almTitle" style="margin:0;">Вход для администратора</h2>
+                <button type="button" class="btn btn-sm btn-outline" onclick="closeAdminLoginModal()">✕</button>
+            </div>
+            <p class="muted" id="almHint" style="margin-bottom:14px;">Введите логин и пароль администратора.</p>
+            <div id="almError" class="alert alert-error" style="display:none; margin-bottom:12px;"></div>
+            <form id="adminLoginModalForm" onsubmit="handleAdminModalLogin(event)">
+                <div class="form-group">
+                    <label id="almLoginLabel">Логин</label>
+                    <input type="text" id="modal_admin_u" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label id="almPassLabel">Пароль</label>
+                    <input type="password" id="modal_admin_p" required autocomplete="current-password">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="almCancelBtn" onclick="closeAdminLoginModal()">Отмена</button>
+                    <button type="submit" class="btn" id="almSubmitBtn">Войти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
     <footer class="site-footer">
-        <div class="footer-compact">
-            <div class="footer-reg-block">
-                <span class="footer-reg-text" id="footerRegText">Для регистрации пишите нам:</span>
+        <div class="footer-main">
+            <div class="footer-col footer-col-brand">
+                <div class="footer-heading" id="footerHeading">BARBER PRO</div>
+                <p class="footer-desc" id="footerRegText">Для регистрации барберов и сотрудничества пишите нам в соцсетях.</p>
+                <div class="footer-contacts" id="footerContacts"></div>
+            </div>
+            <div class="footer-col">
+                <div class="footer-col-title" id="footerSocialsTitle">Мы в соцсетях</div>
                 <div class="footer-socials" id="footerSocials"></div>
             </div>
-            <div class="footer-meta">
-                <span>&copy; <span id="footerYear"></span> <span id="footerTitle">BARBER PRO</span> — <span id="footerTagline">Онлайн-запись к барберам</span></span>
-                <button type="button" class="footer-barber-btn" id="footerBarberLoginBtn" onclick="openBarberLoginModal()">Войти как барбер</button>
+            <div class="footer-col">
+                <div class="footer-col-title" id="footerAccessTitle">Вход в кабинет</div>
+                <div class="footer-access-btns">
+                    <button type="button" class="footer-role-btn" id="footerBarberLoginBtn" onclick="openBarberLoginModal()">💈 Войти как барбер</button>
+                    <button type="button" class="footer-role-btn" id="footerAdminLoginBtn" onclick="openAdminLoginModal()">🔐 Войти как админ</button>
+                </div>
             </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; <span id="footerYear"></span> <span id="footerTitle">BARBER PRO</span> — <span id="footerTagline">Онлайн-запись к барберам</span></span>
         </div>
     </footer>
 

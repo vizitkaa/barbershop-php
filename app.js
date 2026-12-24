@@ -149,13 +149,32 @@ const I18N = {
         reviewSubmitBtn: 'Отправить отзыв',
         noReviewsYet: 'Отзывов пока нет.',
         reviewSentMsg: 'Спасибо! Ваш отзыв опубликован.',
-        footerDefaultRegText: 'Для регистрации барберов пишите нам:',
-        footerBarberLoginBtn: 'Войти как барбер',
+        footerDefaultRegText: 'Для регистрации барберов и сотрудничества пишите нам в соцсетях.',
+        footerBarberLoginBtn: '💈 Войти как барбер',
+        footerAdminLoginBtn: '🔐 Войти как админ',
+        footerSocialsTitle: 'Мы в соцсетях',
+        footerAccessTitle: 'Вход в кабинет',
         barberModalHint: 'Введите логин и пароль барбера для входа в личную страницу настройки.',
-        footerSettingsTitle: 'Футер, соцсети и регистрация',
-        footerRegTextLabel: 'Текст для регистрации в футере',
+        adminModalHint: 'Введите логин и пароль администратора.',
+        footerSettingsTitle: 'Футер, соцсети и контакты',
+        footerHeadingLabel: 'Заголовок футера',
+        footerRegTextLabel: 'Описание / текст для регистрации в футере',
         footerShowBarberBtnLabel: 'Показывать кнопку «Войти как барбер» в футере',
+        footerShowAdminBtnLabel: 'Показывать кнопку «Войти как админ» в футере',
+        footerAddressLabel: 'Адрес в футере',
         footerSavedMsg: 'Настройки футера сохранены!',
+        timeLabel: 'Время стрижки',
+        presetSlotsLabel: 'Или выберите свободное время барбера:',
+        bookNowBtn: 'Записаться',
+        bookedForLabel: 'Записан на',
+        stageAll: 'Все',
+        stageWaiting: '⏳ Ждёт своё время',
+        stageInProgress: '✂️ В процессе',
+        stageCompleted: '✅ Завершено',
+        busyTimesTitle: 'Занятое время на выбранную дату:',
+        timeConflictMsg: 'На это время уже есть незавершённый заказ или запись другого клиента. Выберите другое время.',
+        booked15MinMsg: 'Вы записаны на сеанс, он через 15 минут!',
+        addOrderStatusLabel: 'Начальный статус заказа',
     },
     uz: {
         loginBtn: 'Kirish',
@@ -295,13 +314,32 @@ const I18N = {
         reviewSubmitBtn: 'Sharhni yuborish',
         noReviewsYet: 'Hozircha sharhlar yo‘q.',
         reviewSentMsg: 'Rahmat! Sharhingiz joylandi.',
-        footerDefaultRegText: 'Ro‘yxatdan o‘tish uchun bizga yozing:',
-        footerBarberLoginBtn: 'Barber sifatida kirish',
+        footerDefaultRegText: 'Ro‘yxatdan o‘tish va hamkorlik uchun ijtimoiy tarmoqlarda yozing.',
+        footerBarberLoginBtn: '💈 Barber sifatida kirish',
+        footerAdminLoginBtn: '🔐 Admin sifatida kirish',
+        footerSocialsTitle: 'Ijtimoiy tarmoqlar',
+        footerAccessTitle: 'Kabinetga kirish',
         barberModalHint: 'Sozlash sahifasiga kirish uchun barber login va parolini kiriting.',
-        footerSettingsTitle: 'Futer, ijtimoiy tarmoqlar va ro‘yxatdan o‘tish',
+        adminModalHint: 'Administrator login va parolini kiriting.',
+        footerSettingsTitle: 'Futer, ijtimoiy tarmoqlar va kontaktlar',
+        footerHeadingLabel: 'Futer sarlavhasi',
         footerRegTextLabel: 'Futerdagi ro‘yxatdan o‘tish matni',
         footerShowBarberBtnLabel: 'Futerda «Barber sifatida kirish» tugmasini ko‘rsatish',
+        footerShowAdminBtnLabel: 'Futerda «Admin sifatida kirish» tugmasini ko‘rsatish',
+        footerAddressLabel: 'Futerdagi manzil',
         footerSavedMsg: 'Futer sozlamalari saqlandi!',
+        timeLabel: 'Sartarosh vaqti',
+        presetSlotsLabel: 'Yoki barberning bo‘sh vaqtini tanlang:',
+        bookNowBtn: 'Yozilish',
+        bookedForLabel: 'Yozilgan vaqt',
+        stageAll: 'Barchasi',
+        stageWaiting: '⏳ Vaqtini kutmoqda',
+        stageInProgress: '✂️ Jarayonda',
+        stageCompleted: '✅ Yakunlangan',
+        busyTimesTitle: 'Tanlangan sanadagi band vaqtlar:',
+        timeConflictMsg: 'Bu vaqtda yakunlanmagan buyurtma yoki boshqa mijoz yozuvi bor. Boshqa vaqt tanlang.',
+        booked15MinMsg: 'Siz seansga yozildingiz, u 15 daqiqadan keyin!',
+        addOrderStatusLabel: 'Buyurtmaning boshlang‘ich holati',
     },
     en: {
         loginBtn: 'Sign In',
@@ -441,13 +479,32 @@ const I18N = {
         reviewSubmitBtn: 'Submit Review',
         noReviewsYet: 'No reviews yet.',
         reviewSentMsg: 'Thank you! Your review has been posted.',
-        footerDefaultRegText: 'To register as a barber, contact us:',
-        footerBarberLoginBtn: 'Barber login',
+        footerDefaultRegText: 'To register as a barber or partner with us, reach out on social media.',
+        footerBarberLoginBtn: '💈 Sign in as Barber',
+        footerAdminLoginBtn: '🔐 Sign in as Admin',
+        footerSocialsTitle: 'Social Media',
+        footerAccessTitle: 'Account Access',
         barberModalHint: 'Enter your barber login and password to open your account settings.',
-        footerSettingsTitle: 'Footer, Socials & Registration',
-        footerRegTextLabel: 'Registration text in footer',
-        footerShowBarberBtnLabel: 'Show "Barber login" button in footer',
+        adminModalHint: 'Enter your administrator login and password.',
+        footerSettingsTitle: 'Footer, Socials & Contacts',
+        footerHeadingLabel: 'Footer Heading',
+        footerRegTextLabel: 'Description / registration text in footer',
+        footerShowBarberBtnLabel: 'Show "Sign in as Barber" button in footer',
+        footerShowAdminBtnLabel: 'Show "Sign in as Admin" button in footer',
+        footerAddressLabel: 'Address in footer',
         footerSavedMsg: 'Footer settings saved!',
+        timeLabel: 'Appointment Time',
+        presetSlotsLabel: 'Or pick one of the barber’s time slots:',
+        bookNowBtn: 'Book Now',
+        bookedForLabel: 'Scheduled for',
+        stageAll: 'All',
+        stageWaiting: '⏳ Waiting',
+        stageInProgress: '✂️ In Progress',
+        stageCompleted: '✅ Completed',
+        busyTimesTitle: 'Occupied times on selected date:',
+        timeConflictMsg: 'This time overlaps an active or booked order. Please choose another time.',
+        booked15MinMsg: 'You are booked for a session, it starts in 15 minutes!',
+        addOrderStatusLabel: 'Initial order status',
     }
 };
 
@@ -482,22 +539,32 @@ function applyStaticTranslations() {
     setText('bmNameLabel', t('yourNameLabel'));
     setText('bmPhoneLabel', t('phoneLabel'));
     setText('bmDateLabel', t('dateLabel'));
-    setText('bmSlotLabel', t('slotLabel'));
+    setText('bmTimeLabel', t('timeLabel'));
+    setText('bmPresetLabel', t('presetSlotsLabel'));
     setText('bmCommentLabel', t('commentLabel'));
     setText('bmCancelBtn', t('cancelBtn'));
-    setText('bookSubmitBtn', t('confirmBookingBtn'));
+    setText('bookSubmitBtn', t('bookNowBtn'));
     setText('mapGpsBtn', t('enableGpsBtn'));
     setText('mapAddrLabel', t('mapAddrLabel'));
     setText('mapCancelBtn', t('cancelBtn'));
     setText('mapConfirmBtn', t('mapConfirmBtn'));
     setText('footerTagline', t('footerTagline'));
+    setText('footerSocialsTitle', t('footerSocialsTitle'));
+    setText('footerAccessTitle', t('footerAccessTitle'));
     setText('footerBarberLoginBtn', t('footerBarberLoginBtn'));
+    setText('footerAdminLoginBtn', t('footerAdminLoginBtn'));
     setText('blmTitle', t('barberLoginTitle'));
     setText('blmHint', t('barberModalHint'));
     setText('blmLoginLabel', t('loginLabel'));
     setText('blmPassLabel', t('passwordLabel'));
     setText('blmCancelBtn', t('cancelBtn'));
     setText('blmSubmitBtn', t('signInBtn'));
+    setText('almTitle', t('adminLoginTitle'));
+    setText('almHint', t('adminModalHint'));
+    setText('almLoginLabel', t('loginLabel'));
+    setText('almPassLabel', t('passwordLabel'));
+    setText('almCancelBtn', t('cancelBtn'));
+    setText('almSubmitBtn', t('signInBtn'));
     renderFooter();
 }
 
@@ -588,8 +655,97 @@ function isBookingThisMonth(bk) {
     return false;
 }
 
+function getBookingTimePlusMinutes(mins = 15) {
+    const d = new Date(Date.now() + mins * 60 * 1000);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return { dateKey: `${y}-${m}-${day}`, timeStr: `${hh}:${mm}`, ts: d.getTime() };
+}
+
+function formatDateRu(dateKey) {
+    const m = String(dateKey || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}.${m[2]}.${m[1]}` : String(dateKey || '');
+}
+
+function normalizeBookingStatus(status) {
+    if (status === 'completed') return 'completed';
+    if (status === 'in_progress') return 'in_progress';
+    return 'waiting';
+}
+
+function getBookingStatusLabel(status) {
+    const s = normalizeBookingStatus(status);
+    if (s === 'completed') return t('stageCompleted');
+    if (s === 'in_progress') return t('stageInProgress');
+    return t('stageWaiting');
+}
+
+function getBookingStatusBadgeClass(status) {
+    const s = normalizeBookingStatus(status);
+    if (s === 'completed') return 'badge-success';
+    if (s === 'in_progress') return 'badge-info';
+    return 'badge-warning';
+}
+
 function isBookingCompleted(bk) {
-    return !!bk && bk.status === 'completed';
+    return !!bk && normalizeBookingStatus(bk.status) === 'completed';
+}
+
+function parseDurationMinutes(dur) {
+    if (!dur) return 30;
+    const str = String(dur).toLowerCase();
+    const hMatch = str.match(/(\d+(?:[.,]\d+)?)\s*(?:ч|час|soat|h|hr)/);
+    const mMatch = str.match(/(\d+)\s*(?:м|мин|daq|min|m)/);
+    if (hMatch) {
+        const hrs = parseFloat(hMatch[1].replace(',', '.')) || 0;
+        const extraMin = mMatch ? parseInt(mMatch[1], 10) : 0;
+        return Math.max(15, Math.round(hrs * 60 + extraMin));
+    }
+    const numMatch = str.match(/(\d+)/);
+    return numMatch ? Math.max(15, parseInt(numMatch[1], 10)) : 30;
+}
+
+function timeToMinutes(tStr) {
+    const m = String(tStr || '').trim().match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    const h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+    return h * 60 + min;
+}
+
+function getBarberDateBookings(bookingsObj, barberId, dateKey) {
+    return Object.entries(bookingsObj || {})
+        .map(([id, bk]) => (bk ? { ...bk, _id: id } : null))
+        .filter(bk => bk && bk.barber_id === barberId && bk.date_key === dateKey && normalizeBookingStatus(bk.status) !== 'completed')
+        .sort((a, b) => (timeToMinutes(a.time_slot) ?? 0) - (timeToMinutes(b.time_slot) ?? 0));
+}
+
+function findTimeConflict(bookingsObj, barberId, dateKey, timeStr, durationMin = 30, excludeId = null) {
+    const reqStart = timeToMinutes(timeStr);
+    if (reqStart === null || !dateKey) return null;
+    const reqEnd = reqStart + Math.max(15, Number(durationMin) || 30);
+
+    for (const [id, bk] of Object.entries(bookingsObj || {})) {
+        if (!bk || id === excludeId) continue;
+        if (bk.barber_id !== barberId) continue;
+        if (bk.date_key !== dateKey) continue;
+        const st = normalizeBookingStatus(bk.status);
+        if (st === 'completed') continue;
+
+        const bStart = timeToMinutes(bk.time_slot);
+        if (bStart === null) continue;
+        const bDur = Number(bk.duration_min) || parseDurationMinutes(bk.service_duration);
+        const bEnd = bStart + Math.max(15, bDur);
+
+        if (reqStart === bStart || (reqStart < bEnd && bStart < reqEnd)) {
+            return { ...bk, _id: id };
+        }
+    }
+    return null;
 }
 
 function getBarberDisplayName(b, fallbackId = '') {
@@ -788,10 +944,25 @@ async function sharePublicLink(url, title) {
     copyPublicLink(url);
 }
 
-function flash(type, msg) {
+let _flashTimer = null;
+function flash(type, msg, durationMs = 5500) {
     const box = document.getElementById('flashBox');
+    if (!box) return;
     box.innerHTML = `<div class="alert alert-${type === 'success' ? 'success' : 'error'}">${esc(msg)}</div>`;
-    setTimeout(() => { box.innerHTML = ''; }, 5000);
+    if (_flashTimer) clearTimeout(_flashTimer);
+    _flashTimer = setTimeout(() => { box.innerHTML = ''; }, durationMs);
+}
+
+let _toastTimer = null;
+function showToastBanner(msg, durationMs = 7000) {
+    const el = document.getElementById('toastBanner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+    }, durationMs);
 }
 
 function saveUser(u) {
@@ -1032,7 +1203,11 @@ async function initApp() {
     handleRoute();
     window.addEventListener('hashchange', handleRoute);
     document.addEventListener('keydown', ev => {
-        if (ev.key === 'Escape') closeBarberLoginModal();
+        if (ev.key === 'Escape') {
+            closeBarberLoginModal();
+            closeAdminLoginModal();
+            closeBookingModal();
+        }
     });
 }
 
@@ -1044,6 +1219,9 @@ function formatSocialUrl(kind, raw) {
         const cleaned = cleanPhoneHref(val);
         return cleaned ? `tel:${cleaned}` : '';
     }
+    if (kind === 'email') {
+        return `mailto:${val}`;
+    }
     if (kind === 'whatsapp') {
         const digits = val.replace(/[^\d]/g, '');
         return digits ? `https://wa.me/${digits}` : '';
@@ -1052,40 +1230,61 @@ function formatSocialUrl(kind, raw) {
     if (!handle) return '';
     if (kind === 'instagram') return `https://instagram.com/${handle}`;
     if (kind === 'telegram') return `https://t.me/${handle}`;
+    if (kind === 'youtube') return `https://youtube.com/@${handle}`;
+    if (kind === 'tiktok') return `https://tiktok.com/@${handle}`;
     return '';
 }
 
 function renderFooter() {
+    const headingEl = document.getElementById('footerHeading');
     const regEl = document.getElementById('footerRegText');
+    const contactsEl = document.getElementById('footerContacts');
     const socialsEl = document.getElementById('footerSocials');
     const barberBtn = document.getElementById('footerBarberLoginBtn');
+    const adminBtn = document.getElementById('footerAdminLoginBtn');
+
+    if (headingEl) {
+        headingEl.textContent = String(siteSettings.footer_heading || '').trim() || siteSettings.site_title || 'BARBER PRO';
+    }
     if (regEl) {
         const txt = String(siteSettings.footer_text || '').trim();
         regEl.textContent = txt || t('footerDefaultRegText');
     }
+    if (contactsEl) {
+        const cItems = [];
+        const ph = String(siteSettings.footer_phone || '').trim();
+        const email = String(siteSettings.footer_email || '').trim();
+        const addr = String(siteSettings.footer_address || '').trim();
+        if (ph) cItems.push(`<div>📞 <a href="${esc(formatSocialUrl('phone', ph))}">${esc(ph)}</a></div>`);
+        if (email) cItems.push(`<div>✉️ <a href="${esc(formatSocialUrl('email', email))}">${esc(email)}</a></div>`);
+        if (addr) cItems.push(`<div>📍 ${esc(addr)}</div>`);
+        contactsEl.innerHTML = cItems.join('');
+    }
     if (socialsEl) {
         const items = [];
-        const ig = String(siteSettings.footer_instagram || '').trim();
-        const tg = String(siteSettings.footer_telegram || '').trim();
-        const wa = String(siteSettings.footer_whatsapp || '').trim();
-        const ph = String(siteSettings.footer_phone || '').trim();
+        const ig = formatSocialUrl('instagram', siteSettings.footer_instagram);
+        const tg = formatSocialUrl('telegram', siteSettings.footer_telegram);
+        const wa = formatSocialUrl('whatsapp', siteSettings.footer_whatsapp);
+        const yt = formatSocialUrl('youtube', siteSettings.footer_youtube);
+        const tt = formatSocialUrl('tiktok', siteSettings.footer_tiktok);
 
-        const igUrl = formatSocialUrl('instagram', ig);
-        const tgUrl = formatSocialUrl('telegram', tg);
-        const waUrl = formatSocialUrl('whatsapp', wa);
-        const phUrl = formatSocialUrl('phone', ph);
+        if (ig) items.push(`<a class="footer-social-link" href="${esc(ig)}" target="_blank" rel="noopener">📸 Instagram</a>`);
+        if (tg) items.push(`<a class="footer-social-link" href="${esc(tg)}" target="_blank" rel="noopener">✈️ Telegram</a>`);
+        if (wa) items.push(`<a class="footer-social-link" href="${esc(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
+        if (yt) items.push(`<a class="footer-social-link" href="${esc(yt)}" target="_blank" rel="noopener">▶️ YouTube</a>`);
+        if (tt) items.push(`<a class="footer-social-link" href="${esc(tt)}" target="_blank" rel="noopener">🎵 TikTok</a>`);
 
-        if (igUrl) items.push(`<a class="footer-social-link" href="${esc(igUrl)}" target="_blank" rel="noopener">📸 Instagram</a>`);
-        if (tgUrl) items.push(`<a class="footer-social-link" href="${esc(tgUrl)}" target="_blank" rel="noopener">✈️ Telegram</a>`);
-        if (waUrl) items.push(`<a class="footer-social-link" href="${esc(waUrl)}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
-        if (phUrl) items.push(`<a class="footer-social-link" href="${esc(phUrl)}">📞 ${esc(ph)}</a>`);
-
-        socialsEl.innerHTML = items.join('');
+        socialsEl.innerHTML = items.length
+            ? items.join('')
+            : `<span class="muted" style="font-size:0.84rem;">—</span>`;
     }
     if (barberBtn) {
-        const showBtn = siteSettings.footer_show_barber_btn !== false;
-        barberBtn.style.display = showBtn ? 'inline-flex' : 'none';
+        barberBtn.style.display = siteSettings.footer_show_barber_btn !== false ? 'inline-flex' : 'none';
         barberBtn.textContent = t('footerBarberLoginBtn');
+    }
+    if (adminBtn) {
+        adminBtn.style.display = siteSettings.footer_show_admin_btn !== false ? 'inline-flex' : 'none';
+        adminBtn.textContent = t('footerAdminLoginBtn');
     }
 }
 
@@ -1104,6 +1303,24 @@ function openBarberLoginModal() {
 
 function closeBarberLoginModal() {
     const modal = document.getElementById('barberLoginModal');
+    if (modal) modal.classList.remove('open');
+}
+
+function openAdminLoginModal() {
+    const modal = document.getElementById('adminLoginModal');
+    if (!modal) return;
+    const u = document.getElementById('modal_admin_u');
+    const p = document.getElementById('modal_admin_p');
+    const err = document.getElementById('almError');
+    if (u) u.value = '';
+    if (p) p.value = '';
+    if (err) { err.style.display = 'none'; err.textContent = ''; }
+    modal.classList.add('open');
+    setTimeout(() => { if (u) u.focus(); }, 60);
+}
+
+function closeAdminLoginModal() {
+    const modal = document.getElementById('adminLoginModal');
     if (modal) modal.classList.remove('open');
 }
 
@@ -1127,14 +1344,13 @@ function applySettings() {
 
 function renderNav() {
     const nav = document.getElementById('navLinks');
-    if (!currentUser) {
-        nav.innerHTML = `<a href="#home" class="btn btn-sm">${esc(t('loginBtn'))}</a>`;
+    if (!nav) return;
+    if (!currentUser || currentUser.role === 'client') {
+        nav.innerHTML = `<a href="#client" class="btn btn-sm btn-outline">${esc(t('searchBarbersNav'))}</a>`;
         return;
     }
     let links = `<span class="muted">${esc(currentUser.name || currentUser.username)}</span>`;
-    if (currentUser.role === 'client') {
-        links += `<a href="#client" class="btn btn-sm btn-outline">${esc(t('searchBarbersNav'))}</a>`;
-    } else if (currentUser.role === 'barber') {
+    if (currentUser.role === 'barber') {
         links += `<a href="#barber_edit/${encodeURIComponent(currentUser.id)}" class="btn btn-sm btn-outline">${esc(t('barberPanelNav'))}</a>`;
         links += `<a href="#barber/${encodeURIComponent(currentUser.id)}" class="btn btn-sm btn-outline">${esc(t('myProfileNav'))}</a>`;
     } else if (currentUser.role === 'admin') {
@@ -1153,86 +1369,27 @@ async function handleRoute() {
     const hash = window.location.hash.replace(/^#/, '') || 'home';
     const [route, param, subParam] = hash.split('/');
 
-    if (route === 'home') {
-        if (currentUser && currentUser.role === 'admin') return navigate('admin');
-        if (currentUser && currentUser.role === 'barber') return navigate(`barber_edit/${encodeURIComponent(currentUser.id)}`);
-        return renderLogin();
+    if (route === 'home' || route === 'client') {
+        return renderClientPage();
     }
-    if (route === 'client') return renderClientPage();
     if (route === 'barber' && param) return renderBarberProfile(decodeURIComponent(param), subParam || 'services');
     if (route === 'barber_edit' && param) return renderBarberPanel(decodeURIComponent(param));
     if (route === 'barber_panel') {
         if (currentUser && currentUser.role === 'barber') {
             return renderBarberPanel(currentUser.id);
         }
-        return renderLogin('barber');
+        renderClientPage();
+        openBarberLoginModal();
+        return;
     }
-    if (route === 'admin') return renderAdminPanel();
-
-    renderLogin();
-}
-
-// --- PAGE: LANDING / LOGIN ---
-function renderLogin(openBox = null) {
-    document.getElementById('app').innerHTML = `
-    <div class="hero-showcase">
-        <div>
-            <span class="badge badge-warning" style="margin-bottom:8px;">${esc(t('heroBadge'))}</span>
-            <h1 style="margin-bottom:8px;">${esc(t('heroTitle'))}</h1>
-            <p class="muted">${esc(t('heroSub'))}</p>
-        </div>
-        <div class="hero-gallery">
-            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=400&q=75" alt="Barber 1" onerror="this.style.display='none'">
-            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=75" alt="Barber 2" onerror="this.style.display='none'">
-            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=400&q=75" alt="Barber 3" onerror="this.style.display='none'">
-        </div>
-    </div>
-
-    <div class="card" style="max-width:480px; margin:10px auto;">
-        <h1>${esc(t('welcomeTitle'))}</h1>
-        <p class="muted" style="margin-bottom:18px;">${esc(t('welcomeSub'))}</p>
-
-        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;">
-            <button type="button" class="btn btn-block" onclick="loginAnon()">${esc(t('clientEntryBtn'))}</button>
-            <button type="button" class="btn btn-outline btn-block" onclick="toggleLoginBox('barber')">${esc(t('barberEntryBtn'))}</button>
-            <button type="button" class="btn btn-outline btn-block" onclick="toggleLoginBox('admin')">${esc(t('adminEntryBtn'))}</button>
-        </div>
-
-        <div id="barberLoginBox" style="display:${openBox === 'barber' ? 'block' : 'none'}; padding-top:14px; border-top:1px solid var(--border);">
-            <h3>${esc(t('barberLoginTitle'))}</h3>
-            <form onsubmit="handleLogin(event, 'barber')">
-                <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="l_barber_u" required autocomplete="username"></div>
-                <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="l_barber_p" required autocomplete="current-password"></div>
-                <button type="submit" class="btn btn-block">${esc(t('signInBtn'))}</button>
-            </form>
-        </div>
-
-        <div id="adminLoginBox" style="display:${openBox === 'admin' ? 'block' : 'none'}; padding-top:14px; border-top:1px solid var(--border);">
-            <h3>${esc(t('adminLoginTitle'))}</h3>
-            <form onsubmit="handleLogin(event, 'admin')">
-                <div class="form-group"><label>${esc(t('loginLabel'))}</label><input type="text" id="l_admin_u" required autocomplete="username"></div>
-                <div class="form-group"><label>${esc(t('passwordLabel'))}</label><input type="password" id="l_admin_p" required autocomplete="current-password"></div>
-                <button type="submit" class="btn btn-block">${esc(t('signInBtn'))}</button>
-            </form>
-        </div>
-    </div>`;
-}
-
-function toggleLoginBox(role) {
-    const barberBox = document.getElementById('barberLoginBox');
-    const adminBox = document.getElementById('adminLoginBox');
-    if (role === 'barber') {
-        if (adminBox) adminBox.style.display = 'none';
-        if (barberBox) barberBox.style.display = barberBox.style.display === 'none' ? 'block' : 'none';
-    } else if (role === 'admin') {
-        if (barberBox) barberBox.style.display = 'none';
-        if (adminBox) adminBox.style.display = adminBox.style.display === 'none' ? 'block' : 'none';
+    if (route === 'admin') {
+        if (currentUser && currentUser.role === 'admin') return renderAdminPanel();
+        renderClientPage();
+        openAdminLoginModal();
+        return;
     }
-}
 
-function loginAnon() {
-    getOrCreateClientIdentity();
-    navigate('client');
+    return renderClientPage();
 }
 
 async function performRoleLogin(role, username, password) {
@@ -1281,6 +1438,21 @@ async function handleBarberModalLogin(e) {
     const ok = await performRoleLogin('barber', username, password);
     if (ok) {
         closeBarberLoginModal();
+    } else if (err) {
+        err.textContent = 'Неверный логин или пароль.';
+        err.style.display = 'block';
+    }
+}
+
+async function handleAdminModalLogin(e) {
+    e.preventDefault();
+    const err = document.getElementById('almError');
+    if (err) { err.style.display = 'none'; err.textContent = ''; }
+    const username = document.getElementById('modal_admin_u').value.trim();
+    const password = document.getElementById('modal_admin_p').value;
+    const ok = await performRoleLogin('admin', username, password);
+    if (ok) {
+        closeAdminLoginModal();
     } else if (err) {
         err.textContent = 'Неверный логин или пароль.';
         err.style.display = 'block';
@@ -1518,7 +1690,7 @@ async function renderBarberProfile(barberId, activeTab = 'services') {
                 </div>
                 <div style="display:flex; align-items:center; gap:14px;">
                     <span style="color:var(--accent); font-weight:700;">${esc(s.price)}</span>
-                    <button class="btn btn-sm" onclick="openBookingModal('${escJs(barberId)}', '${escJs(s.name)}', '${escJs(s.price)}')">${esc(t('bookBtn'))}</button>
+                    <button class="btn btn-sm" onclick="openBookingModal('${escJs(barberId)}', '${escJs(s.name)}', '${escJs(s.price)}', '${escJs(s.duration || '')}')">${esc(t('bookNowBtn'))}</button>
                 </div>
             </div>`).join('')
         : `<p class="muted">${esc(t('noServicesYet'))}</p>`;
@@ -1709,30 +1881,110 @@ function switchBarberPublicTab(tab, btn) {
     if (btn) btn.classList.add('active');
 }
 
-function openBookingModal(barberId, name, price) {
+window._bookingModalBookingsCache = {};
+
+async function openBookingModal(barberId, name, price, duration = '') {
     document.getElementById('modalBarberId').value = barberId;
     document.getElementById('modalServiceName').value = name;
     document.getElementById('modalServicePrice').value = price;
-    document.getElementById('modalServiceLabel').textContent = `${name} — ${price}`;
+    document.getElementById('modalServiceDuration').value = duration || '';
+    document.getElementById('modalServiceLabel').textContent = `${name} — ${price}${duration ? ` (${duration})` : ''}`;
     document.getElementById('bookClientName').value = '';
     document.getElementById('bookClientPhone').value = '';
     document.getElementById('bookComment').value = '';
 
-    const dateInput = document.getElementById('bookDate');
+    const defaultSlot = getBookingTimePlusMinutes(15);
     const today = getTodayKey();
+    const dateInput = document.getElementById('bookDate');
+    const timeInput = document.getElementById('bookTimeInput');
     dateInput.min = today;
-    dateInput.value = today;
+    dateInput.value = defaultSlot.dateKey;
+    timeInput.value = defaultSlot.timeStr;
 
-    const select = document.getElementById('bookTimeSlot');
-    const slots = window._currentBarberSlots || [];
-    if (slots.length) {
-        select.innerHTML = `<option value="">-- Выберите время --</option>` + slots.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        document.getElementById('bookSubmitBtn').style.display = 'inline-flex';
-    } else {
-        select.innerHTML = `<option value="">Барбер ещё не добавил время</option>`;
-        document.getElementById('bookSubmitBtn').style.display = 'none';
+    const submitBtn = document.getElementById('bookSubmitBtn');
+    if (submitBtn) {
+        submitBtn.style.display = 'inline-flex';
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('bookNowBtn');
     }
+
+    const conflictEl = document.getElementById('bookConflictAlert');
+    if (conflictEl) { conflictEl.style.display = 'none'; conflictEl.textContent = ''; }
+
     document.getElementById('bookingModal').classList.add('open');
+
+    // Fetch fresh bookings so busy/unclosed times are accurately blocked
+    const allBookings = (await dbGet('bookings')) || {};
+    window._bookingModalBookingsCache = allBookings;
+    refreshBookingAvailability();
+}
+
+function pickPresetSlot(timeStr) {
+    const timeInput = document.getElementById('bookTimeInput');
+    if (!timeInput) return;
+    timeInput.value = timeStr;
+    refreshBookingAvailability();
+}
+
+function refreshBookingAvailability() {
+    const barberId = document.getElementById('modalBarberId')?.value || '';
+    const dateKey = document.getElementById('bookDate')?.value || getTodayKey();
+    const timeStr = document.getElementById('bookTimeInput')?.value || '';
+    const durationMin = parseDurationMinutes(document.getElementById('modalServiceDuration')?.value || '');
+    const allBookings = window._bookingModalBookingsCache || {};
+
+    // Render barber preset slots with live busy markers
+    const slots = window._currentBarberSlots || [];
+    const presetWrap = document.getElementById('bookPresetSlotsWrap');
+    const presetBox = document.getElementById('bookPresetSlots');
+    if (presetWrap && presetBox) {
+        if (slots.length) {
+            presetWrap.style.display = 'block';
+            presetBox.innerHTML = slots.map(s => {
+                const c = findTimeConflict(allBookings, barberId, dateKey, s, durationMin);
+                const selected = s === timeStr;
+                return `<button type="button" class="slot-chip ${c ? 'busy' : ''} ${selected && !c ? 'selected' : ''}" ${c ? 'disabled' : `onclick="pickPresetSlot('${escJs(s)}')"`}>${esc(s)}${c ? ' 🔒' : ''}</button>`;
+            }).join('');
+        } else {
+            presetWrap.style.display = 'none';
+            presetBox.innerHTML = '';
+        }
+    }
+
+    // Show busy (non-completed) bookings for the selected date
+    const busyBox = document.getElementById('bookBusyBox');
+    const dayBookings = getBarberDateBookings(allBookings, barberId, dateKey);
+    if (busyBox) {
+        if (dayBookings.length) {
+            busyBox.style.display = 'block';
+            busyBox.innerHTML = `<strong>${esc(t('busyTimesTitle'))}</strong><div class="busy-times-list">${dayBookings.map(bk => {
+                const stLabel = getBookingStatusLabel(bk.status);
+                return `<span class="badge badge-danger">${esc(bk.time_slot || '—')} (${esc(stLabel)})</span>`;
+            }).join('')}</div>`;
+        } else {
+            busyBox.style.display = 'none';
+            busyBox.innerHTML = '';
+        }
+    }
+
+    // Check conflict for currently chosen date & time
+    const conflictEl = document.getElementById('bookConflictAlert');
+    const submitBtn = document.getElementById('bookSubmitBtn');
+    const conflict = timeStr ? findTimeConflict(allBookings, barberId, dateKey, timeStr, durationMin) : null;
+    if (submitBtn) submitBtn.style.display = 'inline-flex';
+    if (conflict) {
+        if (conflictEl) {
+            conflictEl.textContent = `${t('timeConflictMsg')} (${formatDateRu(dateKey)} ${conflict.time_slot || ''})`;
+            conflictEl.style.display = 'block';
+        }
+        if (submitBtn) submitBtn.disabled = true;
+    } else {
+        if (conflictEl) {
+            conflictEl.style.display = 'none';
+            conflictEl.textContent = '';
+        }
+        if (submitBtn) submitBtn.disabled = false;
+    }
 }
 
 function closeBookingModal() {
@@ -1745,13 +1997,32 @@ async function submitBooking(e) {
     const barberId = document.getElementById('modalBarberId').value;
     const serviceName = document.getElementById('modalServiceName').value;
     const servicePrice = document.getElementById('modalServicePrice').value;
+    const serviceDuration = document.getElementById('modalServiceDuration').value || '';
+    const durationMin = parseDurationMinutes(serviceDuration);
     const clientName = document.getElementById('bookClientName').value.trim();
     const clientPhone = document.getElementById('bookClientPhone').value.trim();
     const bookDate = document.getElementById('bookDate').value || getTodayKey();
-    const timeSlot = document.getElementById('bookTimeSlot').value;
+    const timeSlot = (document.getElementById('bookTimeInput').value || '').trim();
     const comment = document.getElementById('bookComment').value.trim();
 
-    if (!timeSlot) return alert('Выберите время стрижки.');
+    if (!timeSlot) {
+        flash('error', 'Выберите время стрижки.');
+        return;
+    }
+
+    // Re-fetch live bookings right before saving to prevent double bookings
+    const liveBookings = (await dbGet('bookings')) || {};
+    window._bookingModalBookingsCache = liveBookings;
+    const conflict = findTimeConflict(liveBookings, barberId, bookDate, timeSlot, durationMin);
+    if (conflict) {
+        refreshBookingAvailability();
+        flash('error', t('timeConflictMsg'));
+        return;
+    }
+
+    const scheduledDateObj = new Date(`${bookDate}T${timeSlot}:00`);
+    const scheduledTs = Number.isFinite(scheduledDateObj.getTime()) ? scheduledDateObj.getTime() : Date.now() + 15 * 60 * 1000;
+    const minsAhead = Math.round((scheduledTs - Date.now()) / 60000);
 
     const pushed = await dbPush('bookings', {
         barber_id: barberId,
@@ -1760,10 +2031,13 @@ async function submitBooking(e) {
         client_phone: clientPhone,
         service_name: serviceName,
         service_price: servicePrice,
+        service_duration: serviceDuration,
+        duration_min: durationMin,
         time_slot: timeSlot,
+        scheduled_at_ts: scheduledTs,
         comment,
         source: 'online',
-        status: 'pending',
+        status: 'waiting',
         reviewed: false,
         date_key: bookDate,
         created_at: new Date().toLocaleString('ru-RU'),
@@ -1774,12 +2048,25 @@ async function submitBooking(e) {
     }
 
     closeBookingModal();
-    flash('success', `Вы успешно записались на «${serviceName}» (${bookDate} в ${timeSlot})!`);
+
+    const isAround15Min = minsAhead >= 10 && minsAhead <= 20;
+    const msg = isAround15Min
+        ? `${t('booked15MinMsg')} (${formatDateRu(bookDate)} в ${timeSlot} — «${serviceName}»)`
+        : `Вы записаны на сеанс: ${formatDateRu(bookDate)} в ${timeSlot} («${serviceName}»).`;
+    flash('success', msg, 10000);
+    showToastBanner(msg, 9000);
 }
 
 // --- PAGE: BARBER PANEL ---
 window._barberAvatarDraft = '';
 window._barberPhotosDraft = [];
+window._barberBookingFilter = 'all';
+
+function setBarberBookingFilter(stage) {
+    window._barberBookingFilter = stage;
+    const bid = getEditingBarberId();
+    if (bid) renderBarberPanel(bid);
+}
 
 function getEditingBarberId() {
     return window._editingBarberId || (currentUser && currentUser.role === 'barber' ? currentUser.id : null);
@@ -1809,8 +2096,18 @@ async function renderBarberPanel(barberId) {
 
     const myBookings = Object.entries(allBookings || {})
         .filter(([, x]) => x && x.barber_id === bid)
-        .map(([bkId, x]) => ({ ...x, _id: bkId }))
+        .map(([bkId, x]) => ({ ...x, _id: bkId, _status: normalizeBookingStatus(x.status) }))
         .reverse();
+
+    const countWaiting = myBookings.filter(bk => bk._status === 'waiting').length;
+    const countProgress = myBookings.filter(bk => bk._status === 'in_progress').length;
+    const countCompleted = myBookings.filter(bk => bk._status === 'completed').length;
+    const activeFilter = window._barberBookingFilter || 'all';
+    const filteredBookings = activeFilter === 'all'
+        ? myBookings
+        : myBookings.filter(bk => bk._status === activeFilter);
+
+    const defaultMoSlot = getBookingTimePlusMinutes(15);
 
     window._barberAvatarDraft = barber.avatar || '';
     window._barberPhotosDraft = Array.isArray(barber.photos) ? [...barber.photos] : [];
@@ -1939,11 +2236,16 @@ async function renderBarberPanel(barberId) {
                             <div class="form-group"><label>${esc(t('servicePriceLabel'))}</label><input type="text" id="mo_srv_price" placeholder="50 000" required></div>
                         </div>
                         <div class="grid-2">
-                            <div class="form-group"><label>${esc(t('dateLabel'))}</label><input type="date" id="mo_date" value="${esc(getTodayKey())}"></div>
-                            <div class="form-group"><label>${esc(t('timeOptionalLabel'))}</label><input type="text" id="mo_time" value="${esc(new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }))}"></div>
+                            <div class="form-group"><label>${esc(t('dateLabel'))}</label><input type="date" id="mo_date" value="${esc(defaultMoSlot.dateKey)}" required></div>
+                            <div class="form-group"><label>${esc(t('timeLabel'))}</label><input type="time" id="mo_time" value="${esc(defaultMoSlot.timeStr)}" required></div>
                         </div>
                         <div class="form-group">
-                            <label><input type="checkbox" id="mo_completed" checked> ${esc(t('markCompletedLabel'))}</label>
+                            <label>${esc(t('addOrderStatusLabel'))}</label>
+                            <select id="mo_status">
+                                <option value="waiting" selected>${esc(t('stageWaiting'))}</option>
+                                <option value="in_progress">${esc(t('stageInProgress'))}</option>
+                                <option value="completed">${esc(t('stageCompleted'))}</option>
+                            </select>
                         </div>
                         <button type="submit" class="btn btn-block">${esc(t('addOrderBtn'))}</button>
                     </form>
@@ -1990,27 +2292,46 @@ async function renderBarberPanel(barberId) {
         ${renderQrSectionHtml('barberQrBox', barberPublicUrl, barberEditUrl, barberTitle, `qr-barber-${bid}`)}
 
         <div class="card">
-            <h2>${esc(t('bookingsTitle'))}</h2>
-            ${myBookings.length ? myBookings.map(bk => {
-                const isDone = isBookingCompleted(bk);
-                const isNewOnline = !isDone && bk.source !== 'manual';
-                const nextStatus = isDone ? 'pending' : 'completed';
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <h2 style="margin-bottom:0;">${esc(t('bookingsTitle'))} (${myBookings.length})</h2>
+                <div class="sort-bar" style="margin-bottom:0;">
+                    <button type="button" class="sort-btn ${activeFilter === 'all' ? 'active' : ''}" onclick="setBarberBookingFilter('all')">${esc(t('stageAll'))} (${myBookings.length})</button>
+                    <button type="button" class="sort-btn ${activeFilter === 'waiting' ? 'active' : ''}" onclick="setBarberBookingFilter('waiting')">${esc(t('stageWaiting'))} (${countWaiting})</button>
+                    <button type="button" class="sort-btn ${activeFilter === 'in_progress' ? 'active' : ''}" onclick="setBarberBookingFilter('in_progress')">${esc(t('stageInProgress'))} (${countProgress})</button>
+                    <button type="button" class="sort-btn ${activeFilter === 'completed' ? 'active' : ''}" onclick="setBarberBookingFilter('completed')">${esc(t('stageCompleted'))} (${countCompleted})</button>
+                </div>
+            </div>
+            ${filteredBookings.length ? filteredBookings.map(bk => {
+                const st = bk._status;
+                const isNewOnline = st === 'waiting' && bk.source !== 'manual';
+                const whenText = `${bk.date_key ? formatDateRu(bk.date_key) : '—'}${bk.time_slot ? ` в ${bk.time_slot}` : ''}`;
                 return `
-                <div class="service-row ${isNewOnline ? 'new-booking-item' : ''}" style="flex-wrap:wrap;">
-                    <div>
-                        <strong>${esc(bk.client_name)}</strong> ${bk.client_phone ? `(${esc(bk.client_phone)})` : ''} — ${esc(bk.service_name)} <strong>(${esc(bk.service_price || '0')})</strong> · ${esc(bk.date_key || '')} ${esc(bk.time_slot || '')}
-                        <div style="margin-top:4px; display:flex; gap:6px; flex-wrap:wrap;">
-                            ${isNewOnline ? `<span class="badge badge-warning">${esc(t('newBookingBadge'))}</span>` : ''}
-                            <span class="badge ${isDone ? 'badge-success' : 'badge-warning'}">${esc(isDone ? t('completedBadge') : t('pendingBadge'))}</span>
-                            <span class="badge" style="background:rgba(255,255,255,0.08); color:var(--text-muted);">${esc(bk.source === 'manual' ? t('manualBadge') : t('onlineBadge'))}</span>
-                            <span class="muted" style="font-size:0.82rem;">${esc(bk.created_at || '')}</span>
+                <div class="booking-card-row status-${st}">
+                    <div style="flex:1; min-width:220px;">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <strong style="font-size:1.02rem;">${esc(bk.client_name)}</strong>
+                            ${bk.client_phone ? `<span class="muted">${esc(bk.client_phone)}</span>` : ''}
                         </div>
-                        ${bk.comment ? `<div class="muted">${esc(bk.comment)}</div>` : ''}
+                        <div class="booking-when-pill">📅 ${esc(t('bookedForLabel'))}: ${esc(whenText)}</div>
+                        <div>${esc(bk.service_name)} — <strong style="color:var(--accent);">${esc(bk.service_price || '0')}</strong>${bk.service_duration ? ` <span class="muted">(${esc(bk.service_duration)})</span>` : ''}</div>
+                        <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            ${isNewOnline ? `<span class="badge badge-warning">${esc(t('newBookingBadge'))}</span>` : ''}
+                            <span class="badge ${getBookingStatusBadgeClass(st)}">${esc(getBookingStatusLabel(st))}</span>
+                            <span class="badge" style="background:rgba(255,255,255,0.08); color:var(--text-muted);">${esc(bk.source === 'manual' ? t('manualBadge') : t('onlineBadge'))}</span>
+                            <span class="muted" style="font-size:0.78rem;">Создан: ${esc(bk.created_at || '')}</span>
+                        </div>
+                        ${bk.comment ? `<div class="muted" style="margin-top:6px;">💬 ${esc(bk.comment)}</div>` : ''}
                     </div>
-                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                        ${bk.client_phone ? `<a href="tel:${esc(cleanPhoneHref(bk.client_phone))}" class="btn btn-sm btn-call">📞</a>` : ''}
-                        <button type="button" class="btn btn-sm ${isDone ? 'btn-outline' : ''}" onclick="toggleBookingStatus('${escJs(bk._id)}', '${nextStatus}')">${isDone ? '↩' : esc(t('markDoneBtn'))}</button>
-                        <button type="button" class="btn btn-sm btn-danger" onclick="deleteBooking('${escJs(bk._id)}')">✕</button>
+                    <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+                        <div class="stage-btns">
+                            <button type="button" class="stage-btn ${st === 'waiting' ? 'active-waiting' : ''}" onclick="setBookingStatus('${escJs(bk._id)}', 'waiting')">${esc(t('stageWaiting'))}</button>
+                            <button type="button" class="stage-btn ${st === 'in_progress' ? 'active-in_progress' : ''}" onclick="setBookingStatus('${escJs(bk._id)}', 'in_progress')">${esc(t('stageInProgress'))}</button>
+                            <button type="button" class="stage-btn ${st === 'completed' ? 'active-completed' : ''}" onclick="setBookingStatus('${escJs(bk._id)}', 'completed')">${esc(t('stageCompleted'))}</button>
+                        </div>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            ${bk.client_phone ? `<a href="tel:${esc(cleanPhoneHref(bk.client_phone))}" class="btn btn-sm btn-call">📞</a>` : ''}
+                            <button type="button" class="btn btn-sm btn-danger" onclick="deleteBooking('${escJs(bk._id)}')">✕</button>
+                        </div>
                     </div>
                 </div>`;
             }).join('') : `<p class="muted">${esc(t('noBookings'))}</p>`}
@@ -2183,7 +2504,15 @@ async function addManualOrder(e) {
     const servicePrice = document.getElementById('mo_srv_price').value.trim();
     const dateKey = document.getElementById('mo_date').value || getTodayKey();
     const timeSlot = document.getElementById('mo_time').value.trim();
-    const completed = document.getElementById('mo_completed').checked;
+    const status = normalizeBookingStatus(document.getElementById('mo_status')?.value || 'waiting');
+
+    if (status !== 'completed' && timeSlot) {
+        const liveBookings = (await dbGet('bookings')) || {};
+        const conflict = findTimeConflict(liveBookings, bid, dateKey, timeSlot, 30);
+        if (conflict) {
+            return flash('error', `${t('timeConflictMsg')} (${formatDateRu(dateKey)} ${conflict.time_slot || ''})`);
+        }
+    }
 
     await dbPush('bookings', {
         barber_id: bid,
@@ -2192,25 +2521,28 @@ async function addManualOrder(e) {
         client_phone: clientPhone,
         service_name: serviceName,
         service_price: servicePrice,
+        duration_min: 30,
         time_slot: timeSlot,
         comment: '',
         source: 'manual',
-        status: completed ? 'completed' : 'pending',
-        completed_at: completed ? Date.now() : null,
+        status,
+        completed_at: status === 'completed' ? Date.now() : null,
         date_key: dateKey,
         created_at: new Date().toLocaleString('ru-RU'),
     });
-    flash('success', 'Заказ добавлен.');
+    flash('success', `Заказ добавлен (${getBookingStatusLabel(status)}).`);
     renderBarberPanel(bid);
 }
 
-async function toggleBookingStatus(bkId, nextStatus) {
+async function setBookingStatus(bkId, nextStatus) {
     const bid = getEditingBarberId();
-    const patch = { status: nextStatus };
-    if (nextStatus === 'completed') {
-        patch.completed_at = Date.now();
-    }
+    const normalized = normalizeBookingStatus(nextStatus);
+    const patch = {
+        status: normalized,
+        completed_at: normalized === 'completed' ? Date.now() : null
+    };
     await dbPatch(`bookings/${bkId}`, patch);
+    flash('success', `Статус обновлён: ${getBookingStatusLabel(normalized)}`);
     renderBarberPanel(bid);
 }
 
@@ -2410,9 +2742,19 @@ async function renderAdminPanel() {
         <div class="card">
             <h2>${esc(t('footerSettingsTitle'))}</h2>
             <form onsubmit="saveAdminFooter(event)">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>${esc(t('footerHeadingLabel'))}</label>
+                        <input type="text" id="adm_f_heading" placeholder="BARBER PRO" value="${esc(siteSettings.footer_heading || '')}">
+                    </div>
+                    <div class="form-group">
+                        <label>${esc(t('footerAddressLabel'))}</label>
+                        <input type="text" id="adm_f_address" placeholder="г. Ташкент, ул. ..." value="${esc(siteSettings.footer_address || '')}">
+                    </div>
+                </div>
                 <div class="form-group">
                     <label>${esc(t('footerRegTextLabel'))}</label>
-                    <input type="text" id="adm_f_text" placeholder="${esc(t('footerDefaultRegText'))}" value="${esc(siteSettings.footer_text || '')}">
+                    <textarea id="adm_f_text" rows="2" placeholder="${esc(t('footerDefaultRegText'))}">${esc(siteSettings.footer_text || '')}</textarea>
                 </div>
                 <div class="grid-2">
                     <div class="form-group">
@@ -2430,12 +2772,27 @@ async function renderAdminPanel() {
                         <input type="text" id="adm_f_wa" placeholder="+998901234567" value="${esc(siteSettings.footer_whatsapp || '')}">
                     </div>
                     <div class="form-group">
+                        <label>YouTube (@channel или ссылка)</label>
+                        <input type="text" id="adm_f_yt" placeholder="@barber_pro" value="${esc(siteSettings.footer_youtube || '')}">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>TikTok (@username или ссылка)</label>
+                        <input type="text" id="adm_f_tt" placeholder="@barber_pro" value="${esc(siteSettings.footer_tiktok || '')}">
+                    </div>
+                    <div class="form-group">
                         <label>${esc(t('phoneLabel'))}</label>
                         <input type="tel" id="adm_f_phone" placeholder="+998901234567" value="${esc(siteSettings.footer_phone || '')}">
                     </div>
                 </div>
                 <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="adm_f_email" placeholder="info@barberpro.uz" value="${esc(siteSettings.footer_email || '')}">
+                </div>
+                <div class="form-group" style="display:flex; flex-direction:column; gap:6px;">
                     <label><input type="checkbox" id="adm_f_show_btn" ${siteSettings.footer_show_barber_btn !== false ? 'checked' : ''}> ${esc(t('footerShowBarberBtnLabel'))}</label>
+                    <label><input type="checkbox" id="adm_f_show_admin_btn" ${siteSettings.footer_show_admin_btn !== false ? 'checked' : ''}> ${esc(t('footerShowAdminBtnLabel'))}</label>
                 </div>
                 <button type="submit" class="btn btn-block">${esc(t('applyDesignBtn'))}</button>
             </form>
@@ -2463,12 +2820,18 @@ async function saveAdminTheme(e) {
 async function saveAdminFooter(e) {
     e.preventDefault();
     const patch = {
+        footer_heading: document.getElementById('adm_f_heading').value.trim(),
+        footer_address: document.getElementById('adm_f_address').value.trim(),
         footer_text: document.getElementById('adm_f_text').value.trim(),
         footer_instagram: document.getElementById('adm_f_ig').value.trim(),
         footer_telegram: document.getElementById('adm_f_tg').value.trim(),
         footer_whatsapp: document.getElementById('adm_f_wa').value.trim(),
+        footer_youtube: document.getElementById('adm_f_yt').value.trim(),
+        footer_tiktok: document.getElementById('adm_f_tt').value.trim(),
         footer_phone: document.getElementById('adm_f_phone').value.trim(),
-        footer_show_barber_btn: document.getElementById('adm_f_show_btn').checked
+        footer_email: document.getElementById('adm_f_email').value.trim(),
+        footer_show_barber_btn: document.getElementById('adm_f_show_btn').checked,
+        footer_show_admin_btn: document.getElementById('adm_f_show_admin_btn').checked
     };
     siteSettings = { ...siteSettings, ...patch };
     await dbPatch('settings', patch);
